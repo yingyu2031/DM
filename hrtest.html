@@ -662,7 +662,7 @@
 
       if (appState.selectedCategories.length === 0 || totalSelectedCount === 0) {
         summaryEl.innerHTML = `<span class="text-rose-600">⚠️ 請至少勾選 1 個有題目的測驗模組</span>`;
-        if (timeLimitEl) timeLimitEl.textContent = "⏱️ 每題 1 分鐘・逾時自動交卷";
+        if (timeLimitEl) timeLimitEl.textContent = "⏱️ 計時測驗・逾時自動交卷";
         startBtnText.textContent = "🚀 請先勾選測驗題庫";
       } else {
         const coloredNames = appState.selectedCategories.map(c => {
