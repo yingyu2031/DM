@@ -61,6 +61,28 @@
   <!-- 全域友善提示氣泡 -->
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
+  <!-- 考試中右側漂浮倒數計時器 -->
+  <div id="floatingTimerBox" onclick="toggleTimerCompact()" title="點擊可切換展開/精簡顯示"
+    class="hidden fixed bottom-5 right-4 sm:bottom-auto sm:top-24 sm:right-6 z-40 bg-white/95 backdrop-blur-md border-2 border-indigo-200 shadow-xl shadow-indigo-950/10 rounded-2xl px-4 py-3 cursor-pointer select-none transition-all duration-300 hover:scale-[1.02]">
+    <div class="flex items-center gap-3">
+      <div id="timerIconCircle" class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg shrink-0 transition-colors">
+        ⏱️
+      </div>
+      <div id="timerTextGroup">
+        <div class="flex items-center gap-1.5">
+          <span id="timerStatusLabel" class="text-[11px] font-extrabold text-slate-500 tracking-wide">剩餘作答時間</span>
+        </div>
+        <div id="timerDisplay" class="text-xl sm:text-2xl font-black font-mono tracking-tight text-slate-900 leading-tight">
+          00:00
+        </div>
+      </div>
+    </div>
+    <!-- 時間剩餘比例小進度條 -->
+    <div id="timerMiniBarWrap" class="mt-2 w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+      <div id="timerMiniBarFill" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-500" style="width: 100%"></div>
+    </div>
+  </div>
+
   <!-- 圖解全螢幕放大燈箱 (Lightbox) -->
   <div id="imageLightbox" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out">
     <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
@@ -139,7 +161,7 @@
                 準備好了嗎？
               </h2>
               <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
-                請先填寫公司抬頭及應試人員姓名，並勾選本次要測驗的模組題庫(若不確定要測驗那些模組可與顧問先討論)，待交卷後將為您計算成績與錯題說明！
+                請先填公司及應試人員資料，並勾選本次要測驗的模組題庫（若不確定要測驗那些模組可與顧問先討論），待交卷後將為您計算成績與錯題說明！
               </p>
             </div>
           </div>
@@ -148,19 +170,19 @@
           <div class="p-6 sm:p-10">
             <form id="candidateForm" onsubmit="handleStartQuiz(event)" class="space-y-7">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- 公司抬頭 -->
+                <!-- 公司 -->
                 <div>
                   <label for="companyName" class="block text-sm font-bold text-slate-700 mb-2">
-                    🏢 公司抬頭 <span class="text-rose-500">*</span>
+                    🏢 公司 <span class="text-rose-500">*</span>
                   </label>
                   <input type="text" id="companyName" required placeholder="請輸入貴公司名稱"
                     class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-slate-800 font-medium placeholder:text-slate-400" />
                 </div>
 
-                <!-- 應試人員姓名 -->
+                <!-- 應試人員 -->
                 <div>
                   <label for="candidateName" class="block text-sm font-bold text-slate-700 mb-2">
-                    🙋 應試人員姓名 <span class="text-rose-500">*</span>
+                    🙋 應試人員 <span class="text-rose-500">*</span>
                   </label>
                   <input type="text" id="candidateName" required placeholder="請輸入您的姓名"
                     class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-slate-800 font-medium placeholder:text-slate-400" />
@@ -188,7 +210,7 @@
                       <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">👥</span>
                       <span id="catCheck_人事" class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-black shadow-xs transition">✓</span>
                     </div>
-                    <div class="font-extrabold text-slate-900 text-base mb-1">人事管理題庫</div>
+                    <div class="font-extrabold text-slate-900 text-base mb-1">人事題庫</div>
                     <p class="text-xs text-slate-600 leading-relaxed mb-2.5">員工資料、到離職異動、部門職稱、勞健保級距</p>
                     <span id="catCount_人事" class="inline-block px-2.5 py-0.5 rounded-full bg-white text-indigo-700 text-[11px] font-extrabold border border-indigo-200/80">
                       共 0 題
@@ -202,7 +224,7 @@
                       <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center text-xl">⏰</span>
                       <span id="catCheck_考勤" class="w-6 h-6 rounded-lg bg-orange-500 text-white flex items-center justify-center text-xs font-black shadow-xs transition">✓</span>
                     </div>
-                    <div class="font-extrabold text-slate-900 text-base mb-1">考勤管理題庫</div>
+                    <div class="font-extrabold text-slate-900 text-base mb-1">考勤題庫</div>
                     <p class="text-xs text-slate-600 leading-relaxed mb-2.5">班別排班、請假特休、加班補休、異常考勤處理</p>
                     <span id="catCount_考勤" class="inline-block px-2.5 py-0.5 rounded-full bg-white text-orange-700 text-[11px] font-extrabold border border-orange-200/80">
                       共 0 題
@@ -216,7 +238,7 @@
                       <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">💰</span>
                       <span id="catCheck_薪資" class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-black shadow-xs transition">✓</span>
                     </div>
-                    <div class="font-extrabold text-slate-900 text-base mb-1">薪資作業題庫</div>
+                    <div class="font-extrabold text-slate-900 text-base mb-1">薪資題庫</div>
                     <p class="text-xs text-slate-600 leading-relaxed mb-2.5">薪資項目、薪酬計算、勞健保、補充保費</p>
                     <span id="catCount_薪資" class="inline-block px-2.5 py-0.5 rounded-full bg-white text-emerald-700 text-[11px] font-extrabold border border-emerald-200/80">
                       共 0 題
@@ -225,12 +247,12 @@
                 </div>
               </div>
 
-              <!-- 動態已選題數摘要提示 -->
+              <!-- 動態已選題數與限時摘要提示 -->
               <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <div class="font-bold text-slate-700" id="selectedSummaryText">
                   已選擇：<span class="text-indigo-600">人事</span>、<span class="text-orange-600">考勤</span>、<span class="text-emerald-600">薪資</span>（合計 0 題）
                 </div>
-                <div class="text-slate-500 font-medium">交卷立即顯示成績</div>
+                <div class="text-indigo-600 font-bold" id="selectedTimeLimitHint">⏱️ 每題 1 分鐘・逾時自動交卷</div>
               </div>
 
               <div>
@@ -249,8 +271,8 @@
         <div class="bg-white rounded-3xl shadow-md shadow-slate-200/50 border border-slate-100 p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold" id="quizCompanyBadge">公司名稱</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold" id="quizNameBadge">考生姓名</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold" id="quizCompanyBadge">公司</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold" id="quizNameBadge">應試人員</span>
               <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-extrabold" id="quizAttemptBadge">🔥 第 1 次挑戰</span>
             </div>
             <div class="text-xs sm:text-sm font-bold text-slate-600">
@@ -299,7 +321,7 @@
               <button id="btnNext" onclick="moveQuestion(1)" class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition cursor-pointer">
                 下一題 →
               </button>
-              <button id="btnSubmit" onclick="submitQuiz()" class="hidden px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-200 transition flex items-center gap-2 cursor-pointer">
+              <button id="btnSubmit" onclick="submitQuiz(false)" class="hidden px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-200 transition flex items-center gap-2 cursor-pointer">
                 <span>🎉 交卷看各科成績</span>
               </button>
             </div>
@@ -318,7 +340,7 @@
                   🏆 HR 系統全能認證達標
                 </div>
                 <h2 id="resultUserHeading" class="text-2xl sm:text-3xl font-black tracking-tight mb-1.5">
-                  公司名稱 － 考生姓名
+                  公司 － 應試人員
                 </h2>
                 <p id="resultSubHeading" class="text-white/90 text-xs sm:text-sm font-medium">
                   第 1 次挑戰 ｜ 選考模組：人事、考勤、薪資
@@ -368,7 +390,7 @@
           </div>
         </div>
 
-        <!-- 逐題對錯與錯誤題教學（支援影片與圖解直接顯示） -->
+        <!-- 逐題對錯與錯誤題教學（支援影片、圖解與下載 SOP 文件） -->
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 px-1">
             <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
@@ -401,6 +423,7 @@
     // ====== 請在此貼上您的 Google Apps Script 網頁應用程式網址 ======
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxaht1SoVE1nmSaTaqFfBvULzCq1LLog0kYtUOReXWPElbRaduos0LZMtGHk3w-TH5m/exec";
     const DEFAULT_PASS_SCORE = 80;
+    const SECONDS_PER_QUESTION = 10; // 每題估算作答時間：1 分鐘（60 秒）
 
     /**
      * 三大科目視覺主題設定
@@ -454,7 +477,16 @@
       quiz: {
         currentIndex: 0,
         userAnswers: {},
-        lastResult: null
+        lastResult: null,
+        isSubmitted: false
+      },
+      timer: {
+        intervalId: null,
+        totalSeconds: 0,
+        remainingSeconds: 0,
+        halfwayAlerted: false,
+        fiveMinAlerted: false,
+        isCompact: false
       }
     };
 
@@ -505,7 +537,6 @@
             else if (cat.includes("考勤")) cat = "考勤";
             else cat = "薪資";
 
-            // 兼容處理：若舊版 GAS 將圖片網址放在 videoUrls 裡，前端也會自動智慧分流
             const rawVideos = Array.isArray(q.videoUrls) ? q.videoUrls : [];
             const rawImages = Array.isArray(q.imageUrls) ? q.imageUrls : [];
             const parsedVideos = [];
@@ -626,18 +657,146 @@
       }
 
       const summaryEl = document.getElementById("selectedSummaryText");
+      const timeLimitEl = document.getElementById("selectedTimeLimitHint");
       const startBtnText = document.getElementById("startBtnText");
 
       if (appState.selectedCategories.length === 0 || totalSelectedCount === 0) {
         summaryEl.innerHTML = `<span class="text-rose-600">⚠️ 請至少勾選 1 個有題目的測驗模組</span>`;
+        if (timeLimitEl) timeLimitEl.textContent = "⏱️ 每題 1 分鐘・逾時自動交卷";
         startBtnText.textContent = "🚀 請先勾選測驗題庫";
       } else {
         const coloredNames = appState.selectedCategories.map(c => {
           const meta = CATEGORY_META[c];
           return `<span class="${meta.textColor}">${c}</span>`;
         }).join("、");
+        const estMinutes = Math.round((totalSelectedCount * SECONDS_PER_QUESTION) / 60);
         summaryEl.innerHTML = `已選擇：${coloredNames}（合計 ${totalSelectedCount} 題）`;
-        startBtnText.textContent = `🚀 開始挑戰（共 ${totalSelectedCount} 題）`;
+        if (timeLimitEl) timeLimitEl.textContent = `⏱️ 限時 ${estMinutes} 分鐘（時間到自動交卷）`;
+        startBtnText.textContent = `🚀 開始挑戰（共 ${totalSelectedCount} 題・限時 ${estMinutes} 分鐘）`;
+      }
+    }
+
+    // ==================== 倒數計時器控制邏輯 ====================
+
+    function startQuizTimer(questionCount) {
+      stopQuizTimer();
+
+      const totalSec = Math.max(1, questionCount) * SECONDS_PER_QUESTION;
+      appState.timer = {
+        intervalId: null,
+        totalSeconds: totalSec,
+        remainingSeconds: totalSec,
+        halfwayAlerted: false,
+        fiveMinAlerted: false,
+        isCompact: false
+      };
+
+      const timerBox = document.getElementById("floatingTimerBox");
+      if (timerBox) {
+        timerBox.classList.remove("hidden");
+      }
+
+      updateTimerDisplayUI();
+
+      appState.timer.intervalId = setInterval(() => {
+        if (appState.quiz.isSubmitted) {
+          stopQuizTimer();
+          return;
+        }
+
+        appState.timer.remainingSeconds -= 1;
+        const rem = appState.timer.remainingSeconds;
+        const total = appState.timer.totalSeconds;
+
+        // 1. 測驗時間過半提醒（總時間至少 2 分鐘以上才觸發，避免與 5 分鐘提醒過度重疊）
+        const halfwayPoint = Math.floor(total / 2);
+        if (!appState.timer.halfwayAlerted && rem === halfwayPoint && total >= 120 && rem !== 300) {
+          appState.timer.halfwayAlerted = true;
+          const minsLeft = Math.ceil(rem / 60);
+          showToast(`⏳ 作答時間已過半！目前還剩約 ${minsLeft} 分鐘，請留意答題節奏喔！`, "info");
+        }
+
+        // 2. 結束前 5 分鐘提醒（總時長大於 5 分鐘時觸發）
+        if (!appState.timer.fiveMinAlerted && rem === 300 && total > 300) {
+          appState.timer.fiveMinAlerted = true;
+          showToast("⚠️ 距離測驗結束只剩最後 5 分鐘！請把握時間檢查未作答題目！", "warning");
+        }
+
+        updateTimerDisplayUI();
+
+        // 3. 時間歸零：直接強制交卷
+        if (rem <= 0) {
+          stopQuizTimer();
+          showToast("⏰ 作答時間已到！系統已自動為您交卷並計算成績！", "warning");
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function stopQuizTimer() {
+      if (appState.timer && appState.timer.intervalId) {
+        clearInterval(appState.timer.intervalId);
+        appState.timer.intervalId = null;
+      }
+      const timerBox = document.getElementById("floatingTimerBox");
+      if (timerBox) {
+        timerBox.classList.add("hidden");
+      }
+    }
+
+    function toggleTimerCompact() {
+      appState.timer.isCompact = !appState.timer.isCompact;
+      const textGroup = document.getElementById("timerTextGroup");
+      const barWrap = document.getElementById("timerMiniBarWrap");
+      if (textGroup && barWrap) {
+        textGroup.classList.toggle("hidden", appState.timer.isCompact);
+        barWrap.classList.toggle("hidden", appState.timer.isCompact);
+      }
+    }
+
+    function updateTimerDisplayUI() {
+      const rem = Math.max(0, appState.timer.remainingSeconds);
+      const total = Math.max(1, appState.timer.totalSeconds);
+      const mins = Math.floor(rem / 60);
+      const secs = rem % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      const displayEl = document.getElementById("timerDisplay");
+      const boxEl = document.getElementById("floatingTimerBox");
+      const iconEl = document.getElementById("timerIconCircle");
+      const labelEl = document.getElementById("timerStatusLabel");
+      const barFill = document.getElementById("timerMiniBarFill");
+
+      if (displayEl) displayEl.textContent = formatted;
+      if (barFill) {
+        const pct = Math.max(0, Math.min(100, (rem / total) * 100));
+        barFill.style.width = `${pct}%`;
+      }
+
+      // 依剩餘時間動態切換視覺警示狀態（最後 1 分鐘紅色警示 / 最後 5 分鐘琥珀色警示 / 一般靛藍色）
+      if (boxEl && iconEl && displayEl && labelEl && barFill) {
+        if (rem <= 60) {
+          boxEl.className = "fixed bottom-5 right-4 sm:bottom-auto sm:top-24 sm:right-6 z-40 bg-rose-50/95 backdrop-blur-md border-2 border-rose-500 shadow-xl shadow-rose-950/15 rounded-2xl px-4 py-3 cursor-pointer select-none transition-all duration-300 animate-pulse";
+          iconEl.className = "w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-lg shrink-0";
+          labelEl.textContent = "🚨 最後倒數";
+          labelEl.className = "text-[11px] font-extrabold text-rose-600 tracking-wide";
+          displayEl.className = "text-xl sm:text-2xl font-black font-mono tracking-tight text-rose-700 leading-tight";
+          barFill.className = "bg-rose-600 h-1.5 rounded-full transition-all duration-500";
+        } else if (rem <= 300 && total > 300) {
+          boxEl.className = "fixed bottom-5 right-4 sm:bottom-auto sm:top-24 sm:right-6 z-40 bg-amber-50/95 backdrop-blur-md border-2 border-amber-400 shadow-xl shadow-amber-950/10 rounded-2xl px-4 py-3 cursor-pointer select-none transition-all duration-300";
+          iconEl.className = "w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0";
+          labelEl.textContent = "⚠️ 剩餘不足 5 分鐘";
+          labelEl.className = "text-[11px] font-extrabold text-amber-700 tracking-wide";
+          displayEl.className = "text-xl sm:text-2xl font-black font-mono tracking-tight text-amber-900 leading-tight";
+          barFill.className = "bg-amber-500 h-1.5 rounded-full transition-all duration-500";
+        } else {
+          boxEl.className = "fixed bottom-5 right-4 sm:bottom-auto sm:top-24 sm:right-6 z-40 bg-white/95 backdrop-blur-md border-2 border-indigo-200 shadow-xl shadow-indigo-950/10 rounded-2xl px-4 py-3 cursor-pointer select-none transition-all duration-300 hover:scale-[1.02]";
+          iconEl.className = "w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg shrink-0";
+          labelEl.textContent = "剩餘作答時間";
+          labelEl.className = "text-[11px] font-extrabold text-slate-500 tracking-wide";
+          displayEl.className = "text-xl sm:text-2xl font-black font-mono tracking-tight text-slate-900 leading-tight";
+          barFill.className = "bg-indigo-600 h-1.5 rounded-full transition-all duration-500";
+        }
       }
     }
 
@@ -688,7 +847,8 @@
       appState.quiz = {
         currentIndex: 0,
         userAnswers: {},
-        lastResult: null
+        lastResult: null,
+        isSubmitted: false
       };
 
       document.getElementById("quizCompanyBadge").textContent = `🏢 ${appState.candidate.companyName}`;
@@ -699,6 +859,7 @@
       showClientStep("stepQuiz");
       renderQuestionPills();
       renderQuestionCard();
+      startQuizTimer(appState.activeQuestions.length);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -826,26 +987,44 @@
       }
     }
 
-    async function submitQuiz() {
-      const missing = [];
-      appState.activeQuestions.forEach((_, idx) => {
-        const ans = appState.quiz.userAnswers[idx];
-        if (!ans || ans.length === 0) missing.push(idx + 1);
-      });
+    /**
+     * 交卷結算（isAutoTimeout = true 代表倒數時間到強制交卷，略過未作答檢查）
+     */
+    async function submitQuiz(isAutoTimeout = false) {
+      if (appState.quiz.isSubmitted) return;
 
-      if (missing.length > 0) {
-        appState.quiz.currentIndex = missing[0] - 1;
-        renderQuestionPills();
-        renderQuestionCard();
-        showToast(`還有第 ${missing.join("、")} 題尚未作答，已幫您跳轉過去囉！`, "warning");
-        return;
+      if (!isAutoTimeout) {
+        const missing = [];
+        appState.activeQuestions.forEach((_, idx) => {
+          const ans = appState.quiz.userAnswers[idx];
+          if (!ans || ans.length === 0) missing.push(idx + 1);
+        });
+
+        if (missing.length > 0) {
+          appState.quiz.currentIndex = missing[0] - 1;
+          renderQuestionPills();
+          renderQuestionCard();
+          showToast(`還有第 ${missing.join("、")} 題尚未作答，已幫您跳轉過去囉！`, "warning");
+          return;
+        }
       }
+
+      appState.quiz.isSubmitted = true;
+      stopQuizTimer();
+
+      const elapsedSeconds = Math.max(0, appState.timer.totalSeconds - Math.max(0, appState.timer.remainingSeconds));
+      const elapsedMins = Math.floor(elapsedSeconds / 60);
+      const elapsedSecs = elapsedSeconds % 60;
+      const durationText = isAutoTimeout
+        ? `逾時自動交卷（限時 ${Math.round(appState.timer.totalSeconds / 60)} 分鐘）`
+        : `作答耗時 ${elapsedMins} 分 ${elapsedSecs} 秒`;
 
       let totalCorrect = 0;
       const reviewItems = appState.activeQuestions.map((q, idx) => {
         const userAns = (appState.quiz.userAnswers[idx] || []).slice().sort();
         const rightAns = q.answer.slice().sort();
         const isCorrect =
+          userAns.length > 0 &&
           userAns.length === rightAns.length &&
           userAns.every((v, i) => v === rightAns[i]);
 
@@ -902,6 +1081,8 @@
         scoresByCategory,
         categoryBreakdown,
         submitTime,
+        durationText,
+        isAutoTimeout,
         reviewItems
       };
 
@@ -937,11 +1118,13 @@
         badge.textContent = "✨ 表現優秀！可針對未達標模組再加強練習";
       } else {
         banner.className = "p-7 sm:p-9 text-white bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 relative overflow-hidden";
-        badge.textContent = `💪 再接再厲！建議檢視下方錯題教學與圖解`;
+        badge.textContent = res.isAutoTimeout
+          ? "⏰ 測驗時間已到自動交卷！建議檢視下方錯題教學"
+          : "💪 再接再厲！建議檢視下方錯題教學與圖解";
       }
 
       document.getElementById("resultUserHeading").textContent = `${cand.companyName} － ${cand.candidateName}`;
-      document.getElementById("resultSubHeading").textContent = `第 ${cand.attemptCount} 次挑戰 ｜ 選考模組：${appState.selectedCategories.join("、")} ｜ ${res.submitTime}`;
+      document.getElementById("resultSubHeading").textContent = `第 ${cand.attemptCount} 次挑戰 ｜ 選考模組：${appState.selectedCategories.join("、")} ｜ ${res.durationText} ｜ ${res.submitTime}`;
       document.getElementById("resultOverallScore").textContent = res.overallScore;
       document.getElementById("resultStatsPill").textContent = `總答對 ${res.totalCorrect} 題 / 共 ${res.totalCount} 題`;
       document.getElementById("passThresholdHint").textContent = `各科及格標準：${appState.passScore} 分`;
@@ -1112,7 +1295,6 @@
           `;
         }).join("");
 
-        // 僅在「答錯」時，呈現錯誤解析（文字 + 圖解圖片 + 教學影片）
         let incorrectFeedbackHtml = "";
         if (!item.isCorrect) {
           const hasText = Boolean(q.explanation && q.explanation.trim());
@@ -1139,6 +1321,8 @@
           }
         }
 
+        const userAnswerDisplay = item.userAns.length > 0 ? item.userAns.join(", ") : "未作答（逾時）";
+
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -1153,7 +1337,7 @@
               <span class="text-xs font-bold text-slate-400">第 ${item.index} 題</span>
             </div>
             <div class="text-xs font-semibold text-slate-500">
-              您的作答：<span class="font-extrabold ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${item.userAns.join(", ")}</span> ｜
+              您的作答：<span class="font-extrabold ${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${userAnswerDisplay}</span> ｜
               正解：<span class="font-extrabold text-emerald-600">${item.rightAns.join(", ")}</span>
             </div>
           </div>
@@ -1173,14 +1357,13 @@
     }
 
     /**
-     * 將圖解網址（含 Google 雲端硬碟分享連結、Imgur、一般圖片網址）轉換為可直接在網頁顯示的圖解卡片，並支援點擊放大
+     * 將圖解網址轉換為可直接在網頁顯示的圖解卡片，若為 SOP 文件則自動轉為下載按鈕
      */
     function buildImageEmbedHtml(rawUrl) {
       const urlStr = String(rawUrl || "").trim();
       if (!urlStr) return "";
 
       let displayImgUrl = urlStr;
-      // 自動解析 Google Drive 分享網址並轉換為可直接內嵌的圖片網址
       const gdriveMatch = urlStr.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|uc\?export=view&id=)([a-zA-Z0-9_-]+)/i);
       if (gdriveMatch && gdriveMatch[1]) {
         displayImgUrl = `https://lh3.googleusercontent.com/d/${gdriveMatch[1]}`;
@@ -1197,7 +1380,7 @@
               src="${safeDisplayUrl}"
               alt="錯題操作步驟圖解"
               loading="lazy"
-              onerror="this.parentElement.outerHTML='<a href=\\'${safeRawUrl}\\' target=\\'_blank\\' rel=\\'noopener noreferrer\\' class=\\'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-rose-200 text-rose-700 hover:bg-rose-100/60 text-xs font-extrabold transition\\'>⬇️ 點擊下載SOP文件</a>'"
+              onerror="this.parentElement.outerHTML='<a href=\\'${safeRawUrl}\\' target=\\'_blank\\' rel=\\'noopener noreferrer\\' class=\\'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-rose-200 text-rose-700 hover:bg-rose-100/60 text-xs font-extrabold transition\\'>📥 點擊下載SOP文件</a>'"
               class="w-full max-h-[420px] object-contain mx-auto bg-slate-50 transition-transform duration-200 group-hover:scale-[1.01]"
             />
             <div class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-bold opacity-90 group-hover:opacity-100 transition pointer-events-none">
@@ -1226,9 +1409,6 @@
       }
     }
 
-    /**
-     * 將 Google 表單回傳的 YouTube 影片網址轉換為可直接在網頁內嵌播放的播放器
-     */
     function buildVideoEmbedHtml(rawUrl) {
       const urlStr = String(rawUrl || "").trim();
       if (!urlStr) return "";
@@ -1275,9 +1455,14 @@
       const res = appState.quiz.lastResult;
       const cand = appState.candidate;
 
-      const details = res.reviewItems
-        .map(item => `[${item.question.category}]Q${item.index}:${item.isCorrect ? "對" : "錯"}(選${item.userAns.join("")}/答${item.rightAns.join("")})`)
+      const detailsBody = res.reviewItems
+        .map(item => {
+          const pickedStr = item.userAns.length > 0 ? item.userAns.join("") : "未答";
+          return `[${item.question.category}]Q${item.index}:${item.isCorrect ? "對" : "錯"}(選${pickedStr}/答${item.rightAns.join("")})`;
+        })
         .join(" | ");
+
+      const details = `[${res.durationText}] ${detailsBody}`;
 
       const payload = {
         company: cand.companyName,
@@ -1330,6 +1515,7 @@
     }
 
     function resetToLogin() {
+      stopQuizTimer();
       showClientStep("stepLogin");
       refreshCategoryCardsUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1359,7 +1545,7 @@
         toast.style.opacity = "0";
         toast.style.transition = "opacity 0.3s ease";
         setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      }, 3600);
     }
 
     function escapeHtml(str) {
