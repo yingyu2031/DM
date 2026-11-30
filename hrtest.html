@@ -423,7 +423,7 @@
     // ====== 請在此貼上您的 Google Apps Script 網頁應用程式網址 ======
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxaht1SoVE1nmSaTaqFfBvULzCq1LLog0kYtUOReXWPElbRaduos0LZMtGHk3w-TH5m/exec";
     const DEFAULT_PASS_SCORE = 80;
-    const SECONDS_PER_QUESTION = 10; // 每題估算作答時間：1 分鐘（60 秒）
+    const SECONDS_PER_QUESTION = 3; // 每題估算作答時間：1 分鐘（60 秒）
 
     /**
      * 三大科目視覺主題設定
@@ -708,18 +708,18 @@
         const rem = appState.timer.remainingSeconds;
         const total = appState.timer.totalSeconds;
 
-        // 1. 測驗時間過半提醒（總時間至少 2 分鐘以上才觸發，避免與 5 分鐘提醒過度重疊）
+        // 1. 測驗時間過半提醒（總時間至少 1 分鐘以上才觸發，避免與 3 分鐘提醒過度重疊）
         const halfwayPoint = Math.floor(total / 2);
-        if (!appState.timer.halfwayAlerted && rem === halfwayPoint && total >= 120 && rem !== 300) {
+        if (!appState.timer.halfwayAlerted && rem === halfwayPoint && total >= 60 && rem !== 180) {
           appState.timer.halfwayAlerted = true;
           const minsLeft = Math.ceil(rem / 60);
           showToast(`⏳ 作答時間已過半！目前還剩約 ${minsLeft} 分鐘，請留意答題節奏喔！`, "info");
         }
 
-        // 2. 結束前 5 分鐘提醒（總時長大於 5 分鐘時觸發）
-        if (!appState.timer.fiveMinAlerted && rem === 300 && total > 300) {
+        // 2. 結束前 3 分鐘提醒（總時長大於 3 分鐘時觸發）
+        if (!appState.timer.fiveMinAlerted && rem === 180 && total > 180) {
           appState.timer.fiveMinAlerted = true;
-          showToast("⚠️ 距離測驗結束只剩最後 5 分鐘！請把握時間檢查未作答題目！", "warning");
+          showToast("⚠️ 距離測驗結束只剩最後 3 分鐘！請把握時間檢查未作答題目！", "warning");
         }
 
         updateTimerDisplayUI();
@@ -773,7 +773,7 @@
         barFill.style.width = `${pct}%`;
       }
 
-      // 依剩餘時間動態切換視覺警示狀態（最後 1 分鐘紅色警示 / 最後 5 分鐘琥珀色警示 / 一般靛藍色）
+      // 依剩餘時間動態切換視覺警示狀態（最後 1 分鐘紅色警示 / 最後 3 分鐘琥珀色警示 / 一般靛藍色）
       if (boxEl && iconEl && displayEl && labelEl && barFill) {
         if (rem <= 60) {
           boxEl.className = "fixed bottom-5 right-4 sm:bottom-auto sm:top-24 sm:right-6 z-40 bg-rose-50/95 backdrop-blur-md border-2 border-rose-500 shadow-xl shadow-rose-950/15 rounded-2xl px-4 py-3 cursor-pointer select-none transition-all duration-300 animate-pulse";
@@ -782,10 +782,10 @@
           labelEl.className = "text-[11px] font-extrabold text-rose-600 tracking-wide";
           displayEl.className = "text-xl sm:text-2xl font-black font-mono tracking-tight text-rose-700 leading-tight";
           barFill.className = "bg-rose-600 h-1.5 rounded-full transition-all duration-500";
-        } else if (rem <= 300 && total > 300) {
+        } else if (rem <= 180 && total > 180) {
           boxEl.className = "fixed bottom-5 right-4 sm:bottom-auto sm:top-24 sm:right-6 z-40 bg-amber-50/95 backdrop-blur-md border-2 border-amber-400 shadow-xl shadow-amber-950/10 rounded-2xl px-4 py-3 cursor-pointer select-none transition-all duration-300";
           iconEl.className = "w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0";
-          labelEl.textContent = "⚠️ 剩餘不足 5 分鐘";
+          labelEl.textContent = "⚠️ 剩餘不足 3 分鐘";
           labelEl.className = "text-[11px] font-extrabold text-amber-700 tracking-wide";
           displayEl.className = "text-xl sm:text-2xl font-black font-mono tracking-tight text-amber-900 leading-tight";
           barFill.className = "bg-amber-500 h-1.5 rounded-full transition-all duration-500";
