@@ -61,6 +61,17 @@
   <!-- 全域友善提示氣泡 -->
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
+  <!-- 圖解全螢幕放大燈箱 (Lightbox) -->
+  <div id="imageLightbox" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out">
+    <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeImageLightbox()"
+        class="self-end mb-2 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition cursor-pointer">
+        ✕ 關閉預覽
+      </button>
+      <img id="lightboxImg" src="" alt="操作圖解放大檢視" class="max-h-[82vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/20 bg-white object-contain" />
+    </div>
+  </div>
+
   <!-- 純淨客戶作答畫面 -->
   <div id="clientView" class="flex-1 flex flex-col">
 
@@ -258,7 +269,7 @@
           </div>
         </div>
 
-        <!-- 題目主卡片（已移除「實務操作」標籤） -->
+        <!-- 題目主卡片 -->
         <div class="bg-white rounded-3xl shadow-xl shadow-indigo-100/40 border border-slate-100 p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex flex-wrap items-center gap-2">
@@ -357,7 +368,7 @@
           </div>
         </div>
 
-        <!-- 逐題對錯與錯誤題教學影片 -->
+        <!-- 逐題對錯與錯誤題教學（支援影片與圖解直接顯示） -->
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 px-1">
             <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
@@ -378,7 +389,7 @@
 
     <!-- 客戶端極簡頁尾 -->
     <footer class="py-6 text-center text-xs text-slate-400">
-     鼎新 HR 輔導團隊 ｜ 客戶上線前人事・考勤・薪資模擬測驗平台
+      鼎新 HR 輔導團隊 ｜ 客戶上線前人事・考勤・薪資模擬測驗平台
     </footer>
   </div>
 
@@ -463,7 +474,7 @@
     }
 
     /**
-     * 開網頁時自動從 Google 表單 GAS 端點抓取最新題目與錯誤回饋影片
+     * 開網頁時自動從 Google 表單 GAS 端點抓取最新題目與錯誤回饋（影片 + 圖解）
      */
     async function fetchQuestionsFromGoogleForm() {
       const loginSec = document.getElementById("stepLogin");
@@ -494,12 +505,27 @@
             else if (cat.includes("考勤")) cat = "考勤";
             else cat = "薪資";
 
+            // 兼容處理：若舊版 GAS 將圖片網址放在 videoUrls 裡，前端也會自動智慧分流
+            const rawVideos = Array.isArray(q.videoUrls) ? q.videoUrls : [];
+            const rawImages = Array.isArray(q.imageUrls) ? q.imageUrls : [];
+            const parsedVideos = [];
+            const parsedImages = [...rawImages];
+
+            rawVideos.forEach(u => {
+              if (isYouTubeUrl(u)) {
+                parsedVideos.push(u);
+              } else if (u && !parsedImages.includes(u)) {
+                parsedImages.push(u);
+              }
+            });
+
             return {
               ...q,
               id: q.id || idx + 1,
               category: cat,
               explanation: q.explanation || "",
-              videoUrls: Array.isArray(q.videoUrls) ? q.videoUrls : []
+              videoUrls: parsedVideos,
+              imageUrls: parsedImages
             };
           });
 
@@ -911,7 +937,7 @@
         badge.textContent = "✨ 表現優秀！可針對未達標模組再加強練習";
       } else {
         banner.className = "p-7 sm:p-9 text-white bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 relative overflow-hidden";
-        badge.textContent = `💪 再接再厲！建議觀看下方錯題教學影片`;
+        badge.textContent = `💪 再接再厲！建議檢視下方錯題教學與圖解`;
       }
 
       document.getElementById("resultUserHeading").textContent = `${cand.companyName} － ${cand.candidateName}`;
@@ -1024,7 +1050,7 @@
     /**
      * 渲染逐題批改卡片：
      * - 答對：不顯示任何意見回饋區塊
-     * - 答錯：顯示 Google 表單「錯誤答案的意見回饋」中的影片與文字說明
+     * - 答錯：直接呈現 Google 表單「錯誤答案的意見回饋」中的文字說明、圖解圖片與教學影片
      */
     function renderResultCards(filterMode) {
       const container = document.getElementById("resultCardsContainer");
@@ -1086,24 +1112,27 @@
           `;
         }).join("");
 
-        // 僅在「答錯」時，呈現 Google 表單設定的錯誤意見（教學影片 + 文字說明）
+        // 僅在「答錯」時，呈現錯誤解析（文字 + 圖解圖片 + 教學影片）
         let incorrectFeedbackHtml = "";
         if (!item.isCorrect) {
           const hasText = Boolean(q.explanation && q.explanation.trim());
+          const images = Array.isArray(q.imageUrls) ? q.imageUrls.filter(Boolean) : [];
           const videos = Array.isArray(q.videoUrls) ? q.videoUrls.filter(Boolean) : [];
 
-          if (hasText || videos.length > 0) {
-            const videoPlayersHtml = videos.map(rawUrl => buildVideoEmbedHtml(rawUrl)).join("");
+          if (hasText || images.length > 0 || videos.length > 0) {
             const textHtml = hasText
               ? `<div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(q.explanation)}</div>`
               : "";
+            const imagePlayersHtml = images.map(rawUrl => buildImageEmbedHtml(rawUrl)).join("");
+            const videoPlayersHtml = videos.map(rawUrl => buildVideoEmbedHtml(rawUrl)).join("");
 
             incorrectFeedbackHtml = `
-              <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-rose-50/75 border border-rose-200/80 space-y-3">
+              <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-rose-50/75 border border-rose-200/80 space-y-3.5">
                 <div class="font-extrabold text-rose-900 text-xs sm:text-sm flex items-center gap-1.5">
-                  <span>🎬 操作教學與錯誤解析</span>
+                  <span>💡 操作教學與錯題解析</span>
                 </div>
                 ${textHtml}
+                ${imagePlayersHtml}
                 ${videoPlayersHtml}
               </div>
             `;
@@ -1137,6 +1166,64 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    function isYouTubeUrl(urlStr) {
+      return /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i.test(String(urlStr || ""));
+    }
+
+    /**
+     * 將圖解網址（含 Google 雲端硬碟分享連結、Imgur、一般圖片網址）轉換為可直接在網頁顯示的圖解卡片，並支援點擊放大
+     */
+    function buildImageEmbedHtml(rawUrl) {
+      const urlStr = String(rawUrl || "").trim();
+      if (!urlStr) return "";
+
+      let displayImgUrl = urlStr;
+      // 自動解析 Google Drive 分享網址並轉換為可直接內嵌的圖片網址
+      const gdriveMatch = urlStr.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|uc\?export=view&id=)([a-zA-Z0-9_-]+)/i);
+      if (gdriveMatch && gdriveMatch[1]) {
+        displayImgUrl = `https://lh3.googleusercontent.com/d/${gdriveMatch[1]}`;
+      }
+
+      const safeDisplayUrl = escapeHtml(displayImgUrl);
+      const safeRawUrl = escapeHtml(urlStr);
+
+      return `
+        <div class="space-y-1.5">
+          <div onclick="openImageLightbox('${safeDisplayUrl}')"
+            class="group relative rounded-xl overflow-hidden bg-white border border-rose-200/80 shadow-xs cursor-zoom-in">
+            <img
+              src="${safeDisplayUrl}"
+              alt="錯題操作步驟圖解"
+              loading="lazy"
+              onerror="this.parentElement.outerHTML='<a href=\\'${safeRawUrl}\\' target=\\'_blank\\' rel=\\'noopener noreferrer\\' class=\\'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-rose-200 text-rose-700 hover:bg-rose-100/60 text-xs font-extrabold transition\\'>🖼️ 點擊開啟操作圖解</a>'"
+              class="w-full max-h-[420px] object-contain mx-auto bg-slate-50 transition-transform duration-200 group-hover:scale-[1.01]"
+            />
+            <div class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-bold opacity-90 group-hover:opacity-100 transition pointer-events-none">
+              🔍 點擊放大檢視圖解
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openImageLightbox(imgSrc) {
+      const lightbox = document.getElementById("imageLightbox");
+      const imgEl = document.getElementById("lightboxImg");
+      if (lightbox && imgEl) {
+        imgEl.src = imgSrc;
+        lightbox.classList.remove("hidden");
+      }
+    }
+
+    function closeImageLightbox() {
+      const lightbox = document.getElementById("imageLightbox");
+      const imgEl = document.getElementById("lightboxImg");
+      if (lightbox) {
+        lightbox.classList.add("hidden");
+        if (imgEl) imgEl.src = "";
+      }
     }
 
     /**
