@@ -71,7 +71,7 @@
   .tag-yy { background: #0284C7; }
 
   .script-text {
-    font-size: 32px; line-height: 1.68; font-weight: 600; word-break: break-word;
+    font-size: 32px; line-height: 1.68; font-weight: 500; word-break: break-word;
   }
   .script-text ul { margin: 8px 0 0 0; padding-left: 1.25em; }
   .script-text li { margin-bottom: 6px; }
@@ -206,52 +206,54 @@
     applyFont();
   }
 
-  function formatBold(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-              .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // 移除 HTML 開頭的「芳瑜：」或「瑛瑜：」標籤文字（保留原本重點顏色與粗體）
+  function stripSpeakerPrefix(htmlStr, name) {
+    const regex = new RegExp('^(?:<span[^>]*>)?' + name + '[：:]\\s*(?:<\\/span>)?\\s*', 'i');
+    return htmlStr.replace(regex, '');
   }
 
-  function parseDocToBlocks(rawText) {
-    const lines = rawText.split(/\r?\n/);
+  function parseRichLinesToBlocks(richLines) {
     const blocks = [];
     let cur = null;
 
-    for (let rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line || /^-{3,}$/.test(line)) continue;
+    for (let item of richLines) {
+      const raw = item.raw;
+      if (!raw || /^-{3,}$/.test(raw)) continue;
 
-      if (/^【.+】$/.test(line) || /^（[一二三四五六七八九十]+）/.test(line)) {
+      if (/^【.+】$/.test(raw) || /^（[一二三四五六七八九十]+）/.test(raw)) {
         if (cur) blocks.push(cur);
-        blocks.push({ type: 'sec', speaker: '', lines: [line] });
+        blocks.push({ type: 'sec', items: [{ html: item.html, isList: false }] });
         cur = null;
         continue;
       }
 
-      if (/^(?:\*\*)?\[P\..+\](?:\*\*)?$/.test(line)) {
+      if (/^(?:\*\*)?\[P\..+\](?:\*\*)?$/.test(raw)) {
         if (cur) blocks.push(cur);
-        blocks.push({ type: 'cue', speaker: '', lines: [line.replace(/^\*\*|\*\*$/g, '')] });
+        blocks.push({ type: 'cue', items: [{ html: item.html, isList: false }] });
         cur = null;
         continue;
       }
 
-      const fy = line.match(/^(?:\*\*)?芳瑜(?:\*\*)?[：:](.*)$/);
+      const fy = raw.match(/^(?:\*\*)?芳瑜(?:\*\*)?[：:](.*)$/);
       if (fy) {
         if (cur) blocks.push(cur);
-        cur = { type: 'fy', speaker: '芳瑜', lines: fy[1].trim() ? [fy[1].trim()] : [] };
+        const cleanHtml = stripSpeakerPrefix(item.html, '芳瑜');
+        cur = { type: 'fy', items: cleanHtml ? [{ html: cleanHtml, isList: false }] : [] };
         continue;
       }
 
-      const yy = line.match(/^(?:\*\*)?瑛瑜(?:\*\*)?[：:](.*)$/);
+      const yy = raw.match(/^(?:\*\*)?瑛瑜(?:\*\*)?[：:](.*)$/);
       if (yy) {
         if (cur) blocks.push(cur);
-        cur = { type: 'yy', speaker: '瑛瑜', lines: yy[1].trim() ? [yy[1].trim()] : [] };
+        const cleanHtml = stripSpeakerPrefix(item.html, '瑛瑜');
+        cur = { type: 'yy', items: cleanHtml ? [{ html: cleanHtml, isList: false }] : [] };
         continue;
       }
 
       if (cur) {
-        cur.lines.push(line);
+        cur.items.push({ html: item.html, isList: item.isList });
       } else {
-        blocks.push({ type: 'plain', speaker: '', lines: [line] });
+        blocks.push({ type: 'plain', items: [{ html: item.html, isList: item.isList }] });
       }
     }
     if (cur) blocks.push(cur);
@@ -271,13 +273,13 @@
 
       html += '<div class="script-text" style="font-size:' + fontSize + 'px;">';
       let inUl = false;
-      b.lines.forEach((l, li) => {
-        if (/^[-•]\s+/.test(l)) {
+      b.items.forEach((it, li) => {
+        if (it.isList) {
           if (!inUl) { html += '<ul>'; inUl = true; }
-          html += '<li>' + formatBold(l.replace(/^[-•]\s+/, '')) + '</li>';
+          html += '<li>' + it.html + '</li>';
         } else {
           if (inUl) { html += '</ul>'; inUl = false; }
-          html += (li > 0 ? '<div style="margin-top:8px;">' : '<div>') + formatBold(l) + '</div>';
+          html += (li > 0 ? '<div style="margin-top:8px;">' : '<div>') + it.html + '</div>';
         }
       });
       if (inUl) html += '</ul>';
@@ -317,9 +319,7 @@
     setTimeout(() => { isProgrammatic = false; }, 450);
   }
 
-  function jumpRelative(step) {
-    jumpToIndex(currentIndex + step);
-  }
+  function jumpRelative(step) { jumpToIndex(currentIndex + step); }
 
   progressSlider.addEventListener('input', (e) => {
     setPlay(false);
@@ -394,12 +394,12 @@
     try {
       const res = await fetch(API_URL);
       const data = await res.json();
-      const blocks = parseDocToBlocks(data.text);
+      const blocks = parseRichLinesToBlocks(data.lines);
       renderBlocks(blocks);
       const now = new Date();
       statusEl.textContent = '已同步（' + now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0') + '）';
     } catch (err) {
-      statusEl.textContent = '同步失敗，請確認 API_URL 是否已填入';
+      statusEl.textContent = '同步失敗，請確認 API_URL 是否正確';
     }
   }
 
