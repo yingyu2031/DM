@@ -178,6 +178,9 @@
 </div>
 
 <script>
+  // ▼ 請把下方網址換成你部署 Apps Script 後取得的 /exec 網址
+  const API_URL = '貼上你的_APPS_SCRIPT_EXEC_網址';
+
   let fontSize = parseInt(localStorage.getItem('tp_font_size') || '32', 10);
   let speed = 1.0;
   let isPlaying = false;
@@ -194,8 +197,7 @@
 
   function applyFont() {
     document.getElementById('fontLabel').textContent = fontSize + 'px';
-    const texts = document.querySelectorAll('.script-text');
-    texts.forEach(el => el.style.fontSize = fontSize + 'px');
+    document.querySelectorAll('.script-text').forEach(el => el.style.fontSize = fontSize + 'px');
   }
 
   function changeFont(delta) {
@@ -386,22 +388,22 @@
     if (!touchMoved) togglePlay();
   });
 
-  function loadFromGoogleDoc() {
+  async function loadFromGoogleDoc() {
     const statusEl = document.getElementById('syncStatus');
-    statusEl.textContent = '同步中...';
-    google.script.run
-      .withSuccessHandler((text) => {
-        const blocks = parseDocToBlocks(text);
-        renderBlocks(blocks);
-        const now = new Date();
-        statusEl.textContent = '已同步 Google 文件（' + now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0') + '）';
-      })
-      .withFailureHandler((err) => {
-        statusEl.textContent = '讀取失敗：' + err.message;
-      })
-      .getLatestDocText();
+    statusEl.textContent = '同步 Google 文件中...';
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const blocks = parseDocToBlocks(data.text);
+      renderBlocks(blocks);
+      const now = new Date();
+      statusEl.textContent = '已同步（' + now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0') + '）';
+    } catch (err) {
+      statusEl.textContent = '同步失敗，請確認 API_URL 是否已填入';
+    }
   }
 
+  applyFont();
   loadFromGoogleDoc();
 </script>
 </body>
