@@ -186,7 +186,6 @@
 </div>
 
 <script>
-  // ▼ 請把下方網址換成你部署 Apps Script 後取得的 /exec 網址
   const API_URL = 'https://script.google.com/macros/s/AKfycbzIjSnmttq7kPDnSsDh31CVxMbxoI6eRoRQ1eZFcLtRsGrSqxt_EsdZLFWPVtznigm8GQ/exec';
 
   let fontSize = parseInt(localStorage.getItem('tp_font_size') || '32', 10);
@@ -435,7 +434,7 @@
       const now = new Date();
       statusEl.textContent = '已同步（' + now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0') + '）';
     } catch (err) {
-      statusEl.textContent = '同步失敗，請確認 API_URL 是否正確';
+      statusEl.textContent = '同步失敗，請確認 Apps Script 已重新部署為最新版本';
     }
   }
 
