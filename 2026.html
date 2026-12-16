@@ -10,16 +10,21 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    :root {
+      --script-font-size: 30px;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-      background-color: #f3f4f6;
+      background-color: #f4f5f7;
       color: #111827;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
     /* 1. 頂部固定工具列 */
@@ -31,6 +36,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       z-index: 20;
     }
@@ -43,9 +49,9 @@
     }
 
     .app-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #f59e0b, #0ea5e9);
       color: #ffffff;
       font-weight: 800;
@@ -54,6 +60,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      letter-spacing: -0.02em;
     }
 
     .title-text {
@@ -83,8 +90,8 @@
     .header-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
-      flex-shrink: 0;
     }
 
     .legend-pills {
@@ -93,48 +100,139 @@
       gap: 6px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .legend-pills {
         display: none;
       }
     }
 
     .pill-fy {
-      background-color: #fffbeb;
+      background-color: #fef7e0;
       color: #92400e;
       border: 1px solid #fcd34d;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-fy::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #f59e0b;
     }
 
     .pill-yy {
-      background-color: #f0f9ff;
+      background-color: #eef7fe;
       color: #075985;
       border: 1px solid #bae6fd;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-yy::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #0ea5e9;
+    }
+
+    /* 字體調整控制群組 */
+    .font-control-group {
+      display: inline-flex;
+      align-items: center;
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .font-step-btn {
+      border: none;
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .font-step-btn:active {
+      background-color: #e5e7eb;
+    }
+
+    .font-size-readout {
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #111827;
+      min-width: 48px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-preset-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .font-preset-group {
+        display: none;
+      }
+    }
+
+    .font-preset-btn {
+      border: 1px solid #e5e7eb;
+      background-color: #ffffff;
+      color: #374151;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .font-preset-btn.active {
+      background-color: #111827;
+      color: #ffffff;
+      border-color: #111827;
     }
 
     .btn-header {
       border: none;
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 8px 13px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
-    .btn-font {
-      background-color: #f3f4f6;
-      color: #111827;
+    .btn-header svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .btn-edit {
@@ -150,7 +248,7 @@
     /* 編輯工具列 */
     .edit-bar {
       flex-shrink: 0;
-      background-color: #fffbeb;
+      background-color: #fef7e0;
       border-bottom: 1px solid #fde68a;
       padding: 8px 16px;
       display: none;
@@ -174,6 +272,7 @@
     .edit-bar-btns {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -182,11 +281,19 @@
       background-color: #ffffff;
       color: #111827;
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-small svg {
+      width: 14px;
+      height: 14px;
     }
 
     .btn-small-danger {
@@ -201,78 +308,78 @@
       color: #ffffff;
     }
 
-    /* 2. 中央捲動講稿區（所有卡片強制 opacity: 1，絕不隱藏） */
+    /* 2. 中央捲動講稿區 */
     .scroll-container {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 16px 16px 45vh 16px;
+      padding: 18px 18px 48vh 18px;
       position: relative;
     }
 
     .script-list {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .script-card {
       opacity: 1 !important;
       visibility: visible !important;
-      border-radius: 16px;
-      padding: 16px 18px;
+      border-radius: 18px;
+      padding: 18px 22px;
       color: #111827;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
       cursor: pointer;
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      transition: box-shadow 0.2s ease;
     }
 
-    /* 當前焦點卡片外框高亮（不降低任何其他卡片透明度） */
     .script-card.is-active {
-      box-shadow: 0 0 0 3px #111827, 0 8px 20px rgba(17, 24, 39, 0.14);
+      box-shadow: 0 0 0 3px #111827, 0 10px 24px rgba(17, 24, 39, 0.14);
     }
 
     /* 芳瑜：暖琥珀金底色 */
     .card-fangyu {
-      background-color: #fffbeb;
+      background-color: #fef7e0;
       border: 1px solid #fde68a;
-      border-left: 7px solid #f59e0b;
+      border-left: 8px solid #f59e0b;
     }
 
     /* 瑛瑜：清爽天藍底色 */
     .card-yingyu {
-      background-color: #f0f9ff;
+      background-color: #eef7fe;
       border: 1px solid #bae6fd;
-      border-left: 7px solid #0ea5e9;
+      border-left: 8px solid #0ea5e9;
     }
 
     /* 畫面提示：淡紫色底色 */
     .card-cue {
-      background-color: #f3e8ff;
-      border: 1px solid #d8b4fe;
-      border-left: 7px solid #8b5cf6;
-      padding: 11px 16px;
+      background-color: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 8px solid #8b5cf6;
+      padding: 12px 18px;
     }
 
     /* 章節標題：薄荷綠底色 */
     .card-section {
       background-color: #ecfdf5;
       border: 1px solid #a7f3d0;
-      border-left: 7px solid #10b981;
-      padding: 12px 16px;
+      border-left: 8px solid #10b981;
+      padding: 14px 18px;
     }
 
     .speaker-tag {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
     }
 
     .tag-fangyu {
@@ -290,41 +397,24 @@
       word-break: break-word;
     }
 
+    .card-fangyu .card-body,
+    .card-yingyu .card-body {
+      font-size: var(--script-font-size);
+      line-height: 1.7;
+    }
+
     .card-cue .card-body {
       color: #5b21b6;
       font-weight: 700;
-      font-size: 15px;
+      font-size: calc(var(--script-font-size) * 0.62);
+      line-height: 1.5;
     }
 
     .card-section .card-body {
       color: #065f46;
       font-weight: 800;
-      font-size: 17px;
-    }
-
-    /* 字級大小切換 */
-    .font-sm .card-fangyu .card-body,
-    .font-sm .card-yingyu .card-body {
-      font-size: 18px;
-      line-height: 1.6;
-    }
-
-    .font-md .card-fangyu .card-body,
-    .font-md .card-yingyu .card-body {
-      font-size: 22px;
-      line-height: 1.62;
-    }
-
-    .font-lg .card-fangyu .card-body,
-    .font-lg .card-yingyu .card-body {
-      font-size: 26px;
-      line-height: 1.65;
-    }
-
-    .font-xl .card-fangyu .card-body,
-    .font-xl .card-yingyu .card-body {
-      font-size: 31px;
-      line-height: 1.68;
+      font-size: calc(var(--script-font-size) * 0.72);
+      line-height: 1.5;
     }
 
     /* 編輯模式內部控制項 */
@@ -334,13 +424,13 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .edit-select {
-      padding: 5px 8px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid #9ca3af;
       font-size: 13px;
@@ -349,18 +439,25 @@
       color: #111827;
     }
 
-    .edit-textarea {
+    .editable-body {
       width: 100%;
-      min-height: 76px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #9ca3af;
-      font-family: inherit;
-      font-size: 17px;
-      line-height: 1.55;
-      color: #111827;
+      min-height: 60px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #9ca3af;
       background-color: #ffffff;
-      resize: vertical;
+      color: #111827;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      outline: none;
+    }
+
+    .editable-body:focus {
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12);
     }
 
     /* 3. 底部固定播放器控制列 */
@@ -368,13 +465,13 @@
       flex-shrink: 0;
       background-color: #ffffff;
       border-top: 1px solid #e5e7eb;
-      padding: 10px 16px 16px 16px;
+      padding: 10px 18px 16px 18px;
       z-index: 30;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
     }
 
     .dock-inner {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -409,48 +506,71 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .transport-btn {
-      min-width: 56px;
-      min-height: 56px;
-      border: none;
-      border-radius: 16px;
-      background-color: #f3f4f6;
-      color: #111827;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 0 16px;
+    /* 高級膠囊圓角上一則 / 下一則按鈕 */
+    .nav-pill-btn {
+      height: 50px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-size: 15px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       cursor: pointer;
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
 
-    .transport-btn:active {
-      background-color: #e5e7eb;
+    .nav-pill-btn:active {
+      background-color: #f3f4f6;
       transform: scale(0.96);
     }
 
-    .play-btn {
-      width: 64px;
-      height: 64px;
-      min-width: 64px;
-      min-height: 64px;
-      border-radius: 999px;
-      background-color: #111827;
-      color: #ffffff;
-      font-size: 24px;
-      padding: 0;
+    .nav-pill-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      pointer-events: none;
     }
 
-    .play-btn:active {
+    /* 中央純黑播放／暫停大圓鈕 */
+    .play-circle-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      border: none;
+      background-color: #111827;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.24);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .play-circle-btn:active {
       background-color: #374151;
+      transform: scale(0.95);
+    }
+
+    .play-circle-btn svg {
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
     }
 
     .speed-row {
@@ -482,7 +602,7 @@
       background-color: #f9fafb;
       color: #374151;
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -500,8 +620,8 @@
       align-items: center;
       gap: 8px;
       flex: 1;
-      min-width: 130px;
-      max-width: 240px;
+      min-width: 140px;
+      max-width: 250px;
     }
 
     .speed-range {
@@ -516,19 +636,20 @@
       font-size: 12px;
       font-weight: 800;
       color: #111827;
-      min-width: 34px;
+      min-width: 36px;
       text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
     /* 提示訊息氣泡 */
     .toast {
       position: fixed;
-      top: 68px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
       background-color: #111827;
       color: #ffffff;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -587,7 +708,7 @@
     }
   </style>
 </head>
-<body class="font-lg">
+<body>
 
   <!-- 頂部狀態與工具列 -->
   <header class="top-header">
@@ -601,21 +722,65 @@
 
     <div class="header-actions">
       <div class="legend-pills">
-        <span class="pill-fy">● 芳瑜</span>
-        <span class="pill-yy">● 瑛瑜</span>
+        <span class="pill-fy">芳瑜</span>
+        <span class="pill-yy">瑛瑜</span>
       </div>
-      <button type="button" id="fontBtn" class="btn-header btn-font">字級：大</button>
-      <button type="button" id="editBtn" class="btn-header btn-edit">✏️ 編輯講稿</button>
+
+      <!-- 字體自由微調控件 -->
+      <div class="font-control-group" aria-label="字體大小調整">
+        <button type="button" id="fontDecBtn" class="font-step-btn">字體 -</button>
+        <span id="fontSizeReadout" class="font-size-readout">30px</span>
+        <button type="button" id="fontIncBtn" class="font-step-btn">字體 +</button>
+      </div>
+
+      <div class="font-preset-group" aria-label="字級快速預設">
+        <button type="button" class="font-preset-btn" data-size="26">中 26</button>
+        <button type="button" class="font-preset-btn" data-size="32">大 32</button>
+        <button type="button" class="font-preset-btn" data-size="40">特大 40</button>
+      </div>
+
+      <button type="button" id="editBtn" class="btn-header btn-edit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span id="editBtnText">編輯講稿</span>
+      </button>
     </div>
   </header>
 
   <!-- 編輯工具列 -->
   <div id="editBar" class="edit-bar">
-    <span class="edit-bar-hint">直接點擊下方卡片修改文字，完成後請按儲存</span>
+    <span class="edit-bar-hint">直接點擊下方文字框修改內容，完成後請按儲存</span>
     <div class="edit-bar-btns">
-      <button type="button" id="addItemBtn" class="btn-small">＋ 新增段落</button>
-      <button type="button" id="resetBtn" class="btn-small btn-small-danger">↺ 還原預設</button>
-      <button type="button" id="saveEditBtn" class="btn-small btn-small-save">✓ 完成並儲存</button>
+      <button type="button" id="addItemBtn" class="btn-small">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        新增段落
+      </button>
+      <button type="button" id="exportHtmlBtn" class="btn-small">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        匯出 HTML
+      </button>
+      <button type="button" id="resetBtn" class="btn-small btn-small-danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        還原預設
+      </button>
+      <button type="button" id="saveEditBtn" class="btn-small btn-small-save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        完成並儲存
+      </button>
     </div>
   </div>
 
@@ -636,21 +801,43 @@
       </div>
 
       <div class="transport-row">
-        <button type="button" id="prevBtn" class="transport-btn" aria-label="上一則">⏮ 上一則</button>
-        <button type="button" id="playPauseBtn" class="transport-btn play-btn" aria-label="播放或暫停">▶</button>
-        <button type="button" id="nextBtn" class="transport-btn" aria-label="下一則">下一則 ⏭</button>
+        <button type="button" id="prevBtn" class="nav-pill-btn" aria-label="上一則">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="11 17 6 12 11 7"></polyline>
+            <polyline points="18 17 13 12 18 7"></polyline>
+          </svg>
+          <span>上一則</span>
+        </button>
+
+        <button type="button" id="playPauseBtn" class="play-circle-btn" aria-label="播放或暫停">
+          <svg id="playIconSvg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.5v13a1 1 0 0 0 1.54.84l10.2-6.5a1 1 0 0 0 0-1.68l-10.2-6.5A1 1 0 0 0 8 5.5z"></path>
+          </svg>
+          <svg id="pauseIconSvg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <rect x="6.5" y="5" width="3.8" height="14" rx="1.4"></rect>
+            <rect x="13.7" y="5" width="3.8" height="14" rx="1.4"></rect>
+          </svg>
+        </button>
+
+        <button type="button" id="nextBtn" class="nav-pill-btn" aria-label="下一則">
+          <span>下一則</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="13 17 18 12 13 7"></polyline>
+            <polyline points="6 17 11 12 6 7"></polyline>
+          </svg>
+        </button>
       </div>
 
       <div class="speed-row">
         <div class="speed-pills">
           <span class="speed-label">速度</span>
-          <button type="button" class="speed-pill" data-speed="0.7">慢 0.7x</button>
-          <button type="button" class="speed-pill active" data-speed="1.0">適中 1.0x</button>
-          <button type="button" class="speed-pill" data-speed="1.3">快 1.3x</button>
-          <button type="button" class="speed-pill" data-speed="1.6">極快 1.6x</button>
+          <button type="button" class="speed-pill" data-speed="0.7">慢</button>
+          <button type="button" class="speed-pill active" data-speed="1.0">適中</button>
+          <button type="button" class="speed-pill" data-speed="1.8">快</button>
+          <button type="button" class="speed-pill" data-speed="3.0">極快</button>
         </div>
         <div class="speed-slider-box">
-          <input type="range" id="speedRange" class="speed-range" min="0.5" max="2.5" step="0.1" value="1.0" />
+          <input type="range" id="speedRange" class="speed-range" min="0.5" max="10" step="0.1" value="1.0" />
           <span id="speedVal" class="speed-val">1.0x</span>
         </div>
       </div>
@@ -672,166 +859,164 @@
     </div>
   </div>
 
+  <script id="script-data-source" type="application/json">
+[
+  { "type": "section", "text": "【開場 ＆ 年度設定作業】" },
+  { "type": "cue", "text": "[P.__｜畫面：開場主視覺／大綱頁]" },
+  { "type": "fangyu", "text": "（熱情揮手）哈囉線上的 HR 夥伴們，大家下午好！我是芳瑜！" },
+  { "type": "yingyu", "text": "大家好，我是瑛瑜！今天由我和芳瑜打頭陣，帶大家盤點 2027的年度作業、跟一月份的 補充保費與所得稅雙申報，最後還會帶大家搶先看 8.2 新版本功能亮點！" },
+  { "type": "cue", "text": "[P.__｜畫面：年度設定作業導航圖／行事曆設定步驟]" },
+  { "type": "fangyu", "text": "在這邊我們先提醒大家一件「今天聽完直播後，明天上班就可以馬上動手做」的事——那就是 年度設定作業！ 只要打開系統上方「導航圖 ➔ 情境式導航圖 ➔ 年度設定作業」，照著流程把財政年度、企業行事曆、考勤期間、薪資月度設定、每日排班管理、還有特休計劃建起來，才不會明年無法排班或請假。" },
+  { "type": "yingyu", "text": "那如果是剛接手的新夥伴忘記操作細節怎麼辦？" },
+  { "type": "cue", "text": "[P.__｜畫面：公告看板與 YouTube「HR 新同學」教學清單]" },
+  { "type": "fangyu", "text": "完全不用擔心！大家可以直接到系統公告看板下載〈年度作業設定〉SOP，也可以上 YouTube 搜尋「HR 新同學」的年度作業設定播放清單，跟著影片一步一步做，保證明年順暢不卡關！" },
+
+  { "type": "section", "text": "【第一段：2027 就業保險大改版 ＆ 暫解法 ＆ 版更時程】" },
+  { "type": "cue", "text": "[P.__｜畫面：2027 年就業保險大改版]" },
+  { "type": "fangyu", "text": "對了！瑛瑜，往年這時候大家都在看基本工資調漲，但聽說明年 2027 年的就業保險竟然要大改版是嗎？" },
+  { "type": "yingyu", "text": "對！基本工資年年調，大家早就有經驗了；但這次就業保險演了一齣「單飛不解散」——它確定要與勞保級距上限 45,800 元正式脫鉤，最高級距預計往上加開 48,200 與 50,600 兩級。" },
+  { "type": "fangyu", "text": "那這項改動，我們 HR 在 1 月 1 日要幫全公司重新送加保或調薪申報嗎？" },
+  {
+    "type": "yingyu",
+    "text": "不用！為了幫企業省麻煩，勞保局針對 116/1/1 當天仍在職的員工，實施「首波逕調，單位免申報」，主要影響兩類對象：\n• 第一類【高薪級距人員】：薪資超過 45,800 元且具職災保險身分的同仁，勞保局會直接比對職保級距，自動調高就保薪資。\n• 第二類【65 歲以上高齡勞工】：年滿 65 歲仍在職、而且還沒請領老年給付的同仁，這次打破年齡天花板，勞保局也會主動納入就保，保費與給付跟未滿 65 歲都一樣。 所以目前在職人員公司都不用主動申報，只有 116/1/1 之後新進或調薪超過舊上限的人，才需要投保單位主動辦理申報！"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：系統改了什麼？]" },
+  { "type": "yingyu", "text": "那對應就保大改版，我們 HR 系統也會同步調整喔！首先一定就是要把就保級距表獨立出來，另外也會有一支就保異動作業、解除 65 歲上限（入離回聘開放高齡加保就保）、再來勞保和就保級距不同就得拆算，以及申報檔和報表都會一起更新要多了就保薪資。" },
+  { "type": "cue", "text": "[P.__｜畫面：版本發布與更新時程（1 月底發版 ➔ 2 月過完年後再排版更）]" },
+  { "type": "fangyu", "text": "那大家最關心的問題來了：系統什麼時候會改好？現在已經 12 月了，1 月發薪來得及版更嗎？" },
+  { "type": "yingyu", "text": "因為官方正式的就保級距表與細節還沒完全定案，我們目前排定的時程是：1 月底正式釋出 v5.1、v8.1、v8.2 全版本；請從 過年後，請大家至「鼎新雲管家」立案預約，由客服依序安排排隊版更。" },
+  { "type": "cue", "text": "[P.__｜畫面：還沒版更前的「暫解法」時間軸（1月 ➔ 2月 ➔ 3月）]" },
+  { "type": "fangyu", "text": "既然 1 月底才發版、年後才開始排隊，那 1 月發薪的空窗期該怎麼扣就保費？" },
+  {
+    "type": "yingyu",
+    "text": "是這樣，我覺得呀，以就保費率 1%、員工自付兩成，就算確定逕調到最高等級 50600 ，主要有差異的就是超過級距45800的人，每個月自付額可能多8塊錢！再者就是65歲未請領老年給付的人數相對少，我們建議大家：\n• 1 月｜沿用舊制，照「舊」發薪：在系統未版更前，1 月發薪請沿用現行舊制級距代扣！。\n• 2 月｜收到帳單，對帳調整：等 2 月下旬收到 1 月份勞保帳單與逕調名冊後，再針對差額透過系統的「保費追溯調整」補扣即可。\n• 3 月｜系統版更，恢復正常：等 3 月下旬排隊完成系統版更，一切就回歸自動計算。"
+  },
+
+  { "type": "section", "text": "【第二段：2027 基本工資調漲 ＆ 跨年度系統調整順序】" },
+  { "type": "cue", "text": "[P.__｜畫面：2027 年基本工資調漲 ＆ 保費與扣繳改了哪些？]" },
+  {
+    "type": "fangyu",
+    "text": "最新的就業保險跟版更時程大家都清楚了，我們回到每年底的例行功課！2027 年基本工資月薪調至 30,900 元、時薪 205 元，連帶牽動系統裡這 六大項 的參數調整：\n• 勞保：普通事故保險費率改為 12%，第 1 級調為 30,900 元（就保費率維持 1% 沒動）。\n• 勞退：第 25 級同步改為 30,900 元。\n• 職保：第 1 級改為 30,900 元。\n• 健保：第 1 級改為 30,900 元，補充保費的「兼職所得起扣點」同步改為 30,900 元。\n• 就保：與勞保級距脫鉤，最高級距至少 50,000 元。\n• 稅表：地區最低工資改為 46,350 元。"
+  },
+  { "type": "yingyu", "text": "芳瑜，我知道費率要改多少了，但大家最常踩雷的其實是「什麼時候才能改？」到底什麼時候該先發薪、什麼時候該先更新費率啊？" },
+  { "type": "cue", "text": "[P.__｜畫面：隔月發薪 5 步驟總覽圖]" },
+  {
+    "type": "fangyu",
+    "text": "關鍵很簡單——完全取決於公司是「隔月發薪」還是「當月發薪」！ 我們先來看佔多數的【隔月發薪】（例如 1/5 才發放 12 月薪資），整個流程分成兩階段，以12月薪資1/5號發放作為分水嶺，因為所得稅和補充保費看的是給付年月，所以我們在發薪前就得先調整，而發完薪資後再來針對2027年勞健保的等級費率修改。\n• 第一階段【12 月薪資發放前】：\n• 1.執行稅表更新：如果系統是 5.1.15284（含）以上版本，直接點系統上方「工具 ➔ 更新勞健保與薪資所得扣繳稅額級距」，切到「薪資所得稅額級距」頁籤一鍵更新。"
+  },
+  { "type": "yingyu", "text": "那如果沒在工具列看到這個功能怎麼辦？" },
+  { "type": "fangyu", "text": "這表示版本還沒到 5.1.15284，請先到雲管家把「稅表更新」與「修改投保等級」兩個小工具都先下載到桌面，在第一階段先執行第一個稅表小工具！" },
+  { "type": "cue", "text": "[P.__｜畫面：手動調整薪資類別設定_個稅參照表 ＆ 補充保費參數]" },
+  {
+    "type": "fangyu",
+    "text": "2. 手動編輯參數：更新完稅表後，記得到「薪資類別設定」右鍵批量調整個稅參照表（選 2027 臺灣稅表）；再到「補充保費參數」把起始給付日期設為 2027-01-01、兼職所得保費起扣點改為 30,900 元。\n3. 發放 12 月薪資：確認前兩步都改好，就可以安心算薪、發放 12 月薪資了！"
+  },
+  { "type": "yingyu", "text": "那 12 月薪資發完之後，第二階段要做什麼？" },
+  {
+    "type": "fangyu",
+    "text": "進入 第二階段【12 月薪資發放後】\n4. 執行投保等級更新：5.1.15284（含）以上在同一個工具畫面的「勞健保級距」頁籤執行更新；以下的版本就打開桌面剛才下載好的第二個修改投保等級小工具執行。\n5. 手動調整職災費率：最後如果有收到公文來函調整公司的職災費率的，請務必以公司別為單位分別在「投保身份設定」修改2027年的職災費率喔。"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：當月發薪 SOP（12/31 發薪日）]" },
+  { "type": "yingyu", "text": "那如果我們公司是【當月發薪】（例如 12/31 就要把 12 月薪資發掉）的呢？" },
+  {
+    "type": "fangyu",
+    "text": "當月發薪因為給付日還在舊年度，所以我們可以：\n• 先發放 12 月薪資（沿用舊參數直接算完發掉）；\n• 執行稅表與投保等級更新（發完薪水後，兩個頁籤或兩個小工具一次更新完成）；\n• 手動編輯參數（一樣調整薪資類別稅表對應、補充保費參數起扣點 30,900 元，以及有收到公文才調的職災費率）！\n• 簡單吧！"
+  },
+
+  { "type": "section", "text": "【第三段：年度雙申報重點複習】" },
+  { "type": "section", "text": "（一）補充保費申報" },
+  { "type": "cue", "text": "[P.__｜畫面：補充保費申報作業流程（Step 1~Step 3）]" },
+  { "type": "yingyu", "text": "很清楚！那接著就是一月份的「年度雙申報」了～那換我來跟大家複習下「補充保費申報」吧！" },
+  { "type": "cue", "text": "[P.__｜畫面：HR 報表_補充保費繳費清冊 vs 12 張繳款書]" },
+  { "type": "yingyu", "text": "首先，我們要先知道補充保費的資料來源，主要就是在系統裡的兼職薪資或獎金，和其他一些不在系統計算的，比如執行業務所得、股利所得、利息、租金，我們只要每次付出去了就維護到系統裡，大家現在這時間點就可以 拿出每月已繳納的 11張「補充保費繳款書」，核對系統報表中心的【補充保費繳費清冊】。" },
+  { "type": "fangyu", "text": "那如果對出來發現報表跟繳款書金額不一樣，該怎麼處理？" },
+  { "type": "cue", "text": "[P.__｜畫面：補充保費查詢統計_其他新增 ＆ 補充保費追溯調整 ＆ 非員工維護]" },
+  {
+    "type": "yingyu",
+    "text": "那就一定要把系統的金額調整的跟繳款書一樣！\n• 只要是員工，系統沒有的金額 ➔ 我們就在「補充保費查詢統計 ➔ 其他新增」\n• 那如果是之前系統算出來的補充保費扣錯了 ➔ 可以到「補充保費追溯調整」修正，要退還的話可以填負數喔；\n• 非員工的話就維護在「非員工補充保費維護」（筆數多還可以用 Excel 導入）。"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：扣繳補充保費申報 ＆ 健保署檢核／上傳]" },
+  {
+    "type": "yingyu",
+    "text": "對完帳、金額一致後，就到「扣繳補充保費申報」產檔：\n• 今年首次申報選【新增】，產出格式請務必選 TXT File（所有所得類別會合併在同一檔）。\n• 產檔後先下載健保署官方的檢核程式檢查（只支援 TXT 格式），確認沒問題再進網站點選【各類所得扣繳補充保費明細申報作業】上傳！"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：補充保費扣費證明報表]" },
+  { "type": "yingyu", "text": "申報完成後，若有同仁索取扣費證明，可以從系統印出【補充保費扣費證明】提供給員工，員工自己也能在健保 APP 查得到扣費紀錄" },
+
+  { "type": "section", "text": "（二）各類所得扣繳申報" },
+  { "type": "cue", "text": "[P.__｜畫面：各類所得申報流程（Step 1~Step 4）＆ 183 天事前掃雷]" },
+  { "type": "yingyu", "text": "補充保費順利過關，接下來就是「各類所得扣繳申報」了！這一段我們就換芳瑜來跟大家說說吧" },
+  { "type": "fangyu", "text": "沒問題！交給我～所得稅申報一樣分成四步驟：扣繳資料調整 ➔ 申報數據管理（匯總＋查帳） ➔ 所得稅申報（產媒體檔） ➔ 匯入關貿軟體網路申報。 不過在按下匯總之前，我們要先做一個事前掃雷：如果貴公司有未滿 183 天的外籍同仁，而且平時是手動報稅、不是用 HR 系統產生媒體檔申報的，年底匯總前一定要先把這批同仁挑出來，排除已申報過的紀錄，才不會造成重複申報或把人算成居住者喔！" },
+  { "type": "cue", "text": "[P.__｜畫面：Step 1 扣繳資料調整 ＆ Excel 導入模板]" },
+  { "type": "fangyu", "text": "掃雷完成，來到 Step 1【扣繳資料調整】：這支作業用來補入兩類不在系統計算的資料——「上線前沒算到的數據（例如 7 月上線、1~6 月的資料）」以及「非員工且要申報的數據（如會計師事務所、上線前離職人員）」。筆數多可以直接用 Excel 模板整批導入。（註：畫面展示的是 8.2 新版介面，作業位置與 5.1 完全相同。）" },
+  { "type": "cue", "text": "[P.__｜畫面：Step 2 申報數據管理匯總條件（隔月／當月／12月提前發獎金）]" },
+  {
+    "type": "fangyu",
+    "text": "資料補齊後進入 Step 2【申報數據管理】點選「匯總」。這三個條件大家一定要對號入座：\n• 隔月給付：起始與截止年月設「前一年 12 月至當年 11 月」。\n• 當月給付：起始與截止年月設「當年 1 月至當年 12 月」。\n• 隔月給付＋12 月有提前發放獎金：年月要設「前一年 12 月至當年 12 月」，並且務必在「給付日期」下「當年 1 月 1 日至 12 月 31 日」做精準過濾！"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：查帳小撇步（RTS033 ➔ RTS071 ➔ RTS029）]" },
+  { "type": "yingyu", "text": "匯總出來之後，接下來最容易卡關的就是對帳了！芳瑜，如果總額跟繳款書對不起來，怎麼抓出是哪個月、哪個人錯？" },
+  {
+    "type": "fangyu",
+    "text": "首先我們非常鼓勵大家，明年起平時每個月算完薪水，就用 RTS033 扣繳稅額統計表 去填繳給國稅局的 151 繳款書；只要日常用 RTS033 填 151，年底拿出 12 張報表核對 12 張繳款書，30 分鐘就能輕鬆收工！ 如果平時沒有用 RTS033 對帳的習慣，請出這兩張救星報表：\n• 先用 RTS071 薪資所得年度核對表（隔月填 1、當月填 2），一次拉出 12 個月總額跟 151 繳款書比對，馬上揪出是「哪一個月」有落差（新上線夥伴從發薪第一個月開始核對）；\n• 鎖定問題月份後，打開 RTS029 動態橫向薪資清冊 逐筆查明細，找出異常人員！"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：扣繳資料調整補差額 ＆ 申報數據管理右鍵小計]" },
+  { "type": "yingyu", "text": "抓到差額後，可以回頭去改上個月的薪資重算嗎？" },
+  { "type": "fangyu", "text": "千萬不要！ 151 繳款書是已經繳給國稅局的證據，現在以申報為主，絕對不能回頭改已結算的歷史薪資！請直接到「扣繳資料調整」補齊差額後重新匯總即可（若是扣繳資料調整無法輸入負數的極少數應免稅錯誤，才在申報數據管理或關貿軟體微調）。 最後回到「申報數據管理」下所得年度、勾選「不分頁查詢」，在下方灰色區塊按右鍵點「小計」，確認全年度總額跟 12 張繳款書完全吻合！" },
+  { "type": "cue", "text": "[P.__｜畫面：Step 3 所得稅申報產檔 ＆ Step 4 關貿軟體流程]" },
+  { "type": "fangyu", "text": "總額吻合就進入 Step 3【所得稅申報】：檔案類型選「本國人及居住者」（有檔案識別碼記得填），按下媒體產生，就會產出「統編.年度.U8」的媒體檔。" },
+  {
+    "type": "fangyu",
+    "text": "講到 Step 4【匯入關貿軟體】——我們線上的夥伴還在嗎？有跟上進度的請在聊天室刷一波「456」！ （看聊天室）太棒了！大家的精神都還很好！我們一口氣把關貿四步走完：\n• 至財政部網站下載最新年度的關貿軟體；\n• 進【F. 系統管制】選擇最新年度的 U8 匯入，方式選「覆蓋檔案」；\n• 到【B. 資料建檔 ➔ B11. 申報資料產生處理】產生申報檔。如果跳出「勘誤表」，直接在關貿的 B 類資料建檔修正就好；不確定怎麼改，請直接撥打關貿免付費客服專線（0809-085-188）詢問！修正後記得將製單流水號重編、重新執行 B11 建立成功；\n• 最後到【D. 傳輸 ➔ D1. 網路申報資料傳送】，審核上傳，就完成申報了！"
+  },
+  { "type": "cue", "text": "[P.__｜畫面：今年度國稅局申報媒體格式調整（索馬利蘭／中吐協定／9AI 網紅格式）]" },
+  { "type": "yingyu", "text": "芳瑜，今年國稅局不是還有微調媒體格式嗎？系統有跟著改嗎？" },
+  { "type": "fangyu", "text": "有！今年國稅局新增了國家地區 SP SOMALILAND 索馬利蘭、租稅協定 TV 中吐協定，以及 9AI 憑單格式（網紅自平臺取得執行業務收入電子申報專用）。 不過因為這三項的使用客群極少，我們系統不會為此做版更（把開發力氣留給明年 2027 年的大改動）。如果貴公司剛好有用到這三項，系統一樣可以照常產出媒體檔，直接到關貿軟體裡面手動新增或調整就可以了！" },
+  { "type": "yingyu", "text": "太好了～～搞定補充保費和所得稅申報，我可以下班了吧！" },
+
+  { "type": "section", "text": "【第四段：介面彩蛋 ＆ 8.2 新版本亮點 ＆ 結尾】" },
+  { "type": "cue", "text": "[P.__｜畫面：8.2 新版本彩蛋破題 ＆ 選舉天災假加班]" },
+  { "type": "fangyu", "text": "等等等等，瑛瑜，從剛才展示的系統畫面就一直很想問……妳這個介面怎麼長得不太一樣？整個排版跟按鈕好像都變漂亮了欸！" },
+  { "type": "yingyu", "text": "我只能說還好芳瑜妳眼睛夠利！差點就忘了我今天還要跟大家說的一個壓軸彩蛋——大家剛才看到的，其實就是我們 HRM 8.2 新版！" },
+  { "type": "fangyu", "text": "原來是 8.2 新版！你說彩蛋？該不會就只有畫面變漂亮吧？不是我要說，像上個月光處理選舉日來出勤的員工薪資加倍，就又是改班別還調參數的…加班加點才算完薪水，8.2能幫忙嗎？" },
+  { "type": "yingyu", "text": "沒問題～確實以前遇到颱風停班或選舉日出勤，各種做法五花八門，就是為了要算出加給的費用。為了讓HR別再改班表又調參數的，我們做了一些調整。" },
+  { "type": "fangyu", "text": "真的嗎！那你快說說看改了什麼？" },
+  { "type": "yingyu", "text": "我們先來看你說的選舉日吧！之前遇到選舉日是工作天的出勤，是不是不能在上班時間送加班單，8.2只要設定選舉日停班，我們不用再改班別也能讓員工自己去送加班（舉例還沒想好）" },
+  { "type": "cue", "text": "[P.__｜畫面：特休假遞延申請表單（ESS ＆ Line 行動端）]" },
+  { "type": "fangyu", "text": "這太省事了！那接下來每年年底讓 HR 催單催到心累的「特休假遞延」，8.2 有解了嗎？" },
+  { "type": "yingyu", "text": "有的！我們增加了【特休假遞延申請】！以前沒有專屬表單，HR 只能拿著 Excel 一個個追問同仁「你要遞延還是換錢」。現在 8.2 讓員工直接在電腦 ESS 或手機 Line 行動表單自選「遞延下年度」或「結算工資」，主管線上簽核通過後，系統年度結轉時就會自動依核准結果處理，HR 再也不用人工逐一造冊了！手動遞延囉！" },
+  { "type": "cue", "text": "[P.__｜畫面：特殊假制度設定（以婚假為例）]" },
+  { "type": "fangyu", "text": "對了，今年10月婚假變成14天。每次有人要請婚假，就要在系統先開好員工特殊假，還得自己數要截止到哪一天。" },
+  { "type": "yingyu", "text": "你看，像婚假從原本8天變成了14天！ 8.2 版直接內建法規天數與效期參數，只要勾選「允許提前申請」，員工在請假申請填好發生日期（例如結婚日）就能直接送單，系統自動生成「待生效特殊假」！主管第一時間看得到假單能先安排職代，HR也不用自己記天數和算區間人工開假了，就等著看到證明文件後審核放行～在這期間我們還可以搭配提醒機制，由系統去跟催員工繳回證明文件" },
+  { "type": "cue", "text": "[P.__｜畫面：ESSQ03 員工在職歷程 ＆ ESSQ94 日曆版出勤明細]" },
+  { "type": "fangyu", "text": "哇～這大大優化了員工請假的程序，也降低了時間成本。還有沒有其他是員工也可以感受到的升級便利呢？" },
+  { "type": "yingyu", "text": "有的，除了這些，我們這次還優化了兩張前台的查詢表單，第一張是【ESSQ03 員工資料】：從原本單一基本資料，擴充成 7 大在職歷程頁籤（包含人事異動、考勤、薪資、請假出差、培訓、考核），主管不用再一直跟 HR 調資料；而且系統依主管權限動態顯示或隱藏頁籤" },
+  { "type": "fangyu", "text": "可是員工資料上面，有個資喔！主管也不能隨便查詢！" },
+  { "type": "yingyu", "text": "放心這張表單，本來就有個資欄位遮蔽的功能喔！" },
+  { "type": "fangyu", "text": "那還有第二張是？" },
+  { "type": "yingyu", "text": "【ESSQ94 出勤明細表】我們增加了「月曆版視覺化檢視」，列表一鍵切換！哪天有請假出差、加班，還是漏打卡出現異常紅字，全部用不同顏色直接標在月曆格子上。點一下那一天，右邊就會立刻跳出當天的詳細刷卡和出勤紀錄。員工看月曆一秒就懂，就不用再一直追著 HR 查紀錄了。" },
+  { "type": "yingyu", "text": "主管要看整個部門的時候就更方便了！月曆會直接幫你把每天的狀況統計成數量——像是今天有幾個人有考勤紀錄、幾個人出勤異常、幾個人請假或加班，一格就看得出全貌。主管點一下日期，右邊就能一次展開當天每位同仁的明細，是不是很實用啊！" },
+  { "type": "cue", "text": "[P.__｜畫面：5.1 升級呼籲 ＆ 8.2 公告看板手冊指引 ＆ 1/12 複習班預告]" },
+  { "type": "fangyu", "text": "真的太實用了！我現在就可以用了嗎！？" },
+  { "type": "yingyu", "text": "如果你們家目前還停留在 5.1 版本，非常建議趁新年度快聯繫規劃師，把預算投資在升級 8.2 版本，換取整年高效率的作業體驗！ 那已經是 8.2 版本的夥伴呢？先把一月份的雙申報搞定，等排隊完成例行版更後，就能直接到系統【公告看板】下載這 5 項新功能的完整操作手冊來啟用囉！" },
+  { "type": "fangyu", "text": "這樣大家都知道了齁～預祝大家今年年底都能從容結薪、優雅申報、準時下班！" },
+  { "type": "yingyu", "text": "我現在真的可以下班了齁？" },
+  { "type": "fangyu", "text": "可以～" },
+  { "type": "yingyu", "text": "那我們就換閔謙回來上班吧！" }
+]
+  </script>
+
   <script>
-    // 完整 2026 年度活動講稿資料
-    var DEFAULT_SCRIPT = [
-      { type: 'section', text: '【開場 ＆ 年度設定作業】' },
-      { type: 'cue', text: '[P.__｜畫面：開場主視覺／大綱頁]' },
-      { type: 'fangyu', text: '（熱情揮手）哈囉線上的 HR 夥伴們，大家下午好！我是芳瑜！' },
-      { type: 'yingyu', text: '大家好，我是瑛瑜！今天由我和芳瑜打頭陣，帶大家盤點 2027的年度作業、跟一月份的 補充保費與所得稅雙申報，最後還會帶大家搶先看 8.2 新版本功能亮點！' },
-      { type: 'cue', text: '[P.__｜畫面：年度設定作業導航圖／行事曆設定步驟]' },
-      { type: 'fangyu', text: '在這邊我們先提醒大家一件「今天聽完直播後，明天上班就可以馬上動手做」的事——那就是 年度設定作業！ 只要打開系統上方「導航圖 ➔ 情境式導航圖 ➔ 年度設定作業」，照著流程把財政年度、企業行事曆、考勤期間、薪資月度設定、每日排班管理、還有特休計劃建起來，才不會明年無法排班或請假。' },
-      { type: 'yingyu', text: '那如果是剛接手的新夥伴忘記操作細節怎麼辦？' },
-      { type: 'cue', text: '[P.__｜畫面：公告看板與 YouTube「HR 新同學」教學清單]' },
-      { type: 'fangyu', text: '完全不用擔心！大家可以直接到系統公告看板下載〈年度作業設定〉SOP，也可以上 YouTube 搜尋「HR 新同學」的年度作業設定播放清單，跟著影片一步一步做，保證明年順暢不卡關！' },
+    var DEFAULT_SCRIPT = JSON.parse(document.getElementById('script-data-source').textContent);
+    var STORAGE_KEY = 'teleprompter_2026_ipad_v5';
+    var FONT_STORAGE_KEY = 'teleprompter_2026_fontsize_v5';
 
-      { type: 'section', text: '【第一段：2027 就業保險大改版 ＆ 暫解法 ＆ 版更時程】' },
-      { type: 'cue', text: '[P.__｜畫面：2027 年就業保險大改版]' },
-      { type: 'fangyu', text: '對了！瑛瑜，往年這時候大家都在看基本工資調漲，但聽說明年 2027 年的就業保險竟然要大改版是嗎？' },
-      { type: 'yingyu', text: '對！基本工資年年調，大家早就有經驗了；但這次就業保險演了一齣「單飛不解散」——它確定要與勞保級距上限 45,800 元正式脫鉤，最高級距預計往上加開 48,200 與 50,600 兩級。' },
-      { type: 'fangyu', text: '那這項改動，我們 HR 在 1 月 1 日要幫全公司重新送加保或調薪申報嗎？' },
-      {
-        type: 'yingyu',
-        text: '不用！為了幫企業省麻煩，勞保局針對 116/1/1 當天仍在職的員工，實施「首波逕調，單位免申報」，主要影響兩類對象：\n• 第一類【高薪級距人員】：薪資超過 45,800 元且具職災保險身分的同仁，勞保局會直接比對職保級距，自動調高就保薪資。\n• 第二類【65 歲以上高齡勞工】：年滿 65 歲仍在職、而且還沒請領老年給付的同仁，這次打破年齡天花板，勞保局也會主動納入就保，保費與給付跟未滿 65 歲都一樣。 所以目前在職人員公司都不用主動申報，只有 116/1/1 之後新進或調薪超過舊上限的人，才需要投保單位主動辦理申報！'
-      },
-      { type: 'cue', text: '[P.__｜畫面：系統改了什麼？]' },
-      { type: 'yingyu', text: '那對應就保大改版，我們 HR 系統也會同步調整喔！首先一定就是要把就保級距表獨立出來，另外也會有一支就保異動作業、解除 65 歲上限（入離回聘開放高齡加保就保）、再來勞保和就保級距不同就得拆算，以及申報檔和報表都會一起更新要多了就保薪資。' },
-      { type: 'cue', text: '[P.__｜畫面：版本發布與更新時程（1 月底發版 ➔ 2 月過完年後再排版更）]' },
-      { type: 'fangyu', text: '那大家最關心的問題來了：系統什麼時候會改好？現在已經 12 月了，1 月發薪來得及版更嗎？' },
-      { type: 'yingyu', text: '因為官方正式的就保級距表與細節還沒完全定案，我們目前排定的時程是：1 月底正式釋出 v5.1、v8.1、v8.2 全版本；請從 過年後，請大家至「鼎新雲管家」立案預約，由客服依序安排排隊版更。' },
-      { type: 'cue', text: '[P.__｜畫面：還沒版更前的「暫解法」時間軸（1月 ➔ 2月 ➔ 3月）]' },
-      { type: 'fangyu', text: '既然 1 月底才發版、年後才開始排隊，那 1 月發薪的空窗期該怎麼扣就保費？' },
-      {
-        type: 'yingyu',
-        text: '是這樣，我覺得呀，以就保費率 1%、員工自付兩成，就算確定逕調到最高等級 50600 ，主要有差異的就是超過級距45800的人，每個月自付額可能多8塊錢！再者就是65歲未請領老年給付的人數相對少，我們建議大家：\n• 1 月｜沿用舊制，照「舊」發薪：在系統未版更前，1 月發薪請沿用現行舊制級距代扣！。\n• 2 月｜收到帳單，對帳調整：等 2 月下旬收到 1 月份勞保帳單與逕調名冊後，再針對差額透過系統的「保費追溯調整」補扣即可。\n• 3 月｜系統版更，恢復正常：等 3 月下旬排隊完成系統版更，一切就回歸自動計算。'
-      },
-
-      { type: 'section', text: '【第二段：2027 基本工資調漲 ＆ 跨年度系統調整順序】' },
-      { type: 'cue', text: '[P.__｜畫面：2027 年基本工資調漲 ＆ 保費與扣繳改了哪些？]' },
-      {
-        type: 'fangyu',
-        text: '最新的就業保險跟版更時程大家都清楚了，我們回到每年底的例行功課！2027 年基本工資月薪調至 30,900 元、時薪 205 元，連帶牽動系統裡這 六大項 的參數調整：\n• 勞保：普通事故保險費率改為 12%，第 1 級調為 30,900 元（就保費率維持 1% 沒動）。\n• 勞退：第 25 級同步改為 30,900 元。\n• 職保：第 1 級改為 30,900 元。\n• 健保：第 1 級改為 30,900 元，補充保費的「兼職所得起扣點」同步改為 30,900 元。\n• 就保：與勞保級距脫鉤，最高級距至少 50,000 元。\n• 稅表：地區最低工資改為 46,350 元。'
-      },
-      { type: 'yingyu', text: '芳瑜，我知道費率要改多少了，但大家最常踩雷的其實是「什麼時候才能改？」到底什麼時候該先發薪、什麼時候該先更新費率啊？' },
-      { type: 'cue', text: '[P.__｜畫面：隔月發薪 5 步驟總覽圖]' },
-      {
-        type: 'fangyu',
-        text: '關鍵很簡單——完全取決於公司是「隔月發薪」還是「當月發薪」！ 我們先來看佔多數的【隔月發薪】（例如 1/5 才發放 12 月薪資），整個流程分成兩階段，以12月薪資1/5號發放作為分水嶺，因為所得稅和補充保費看的是給付年月，所以我們在發薪前就得先調整，而發完薪資後再來針對2027年勞健保的等級費率修改。\n• 第一階段【12 月薪資發放前】：\n• 1.執行稅表更新：如果系統是 5.1.15284（含）以上版本，直接點系統上方「工具 ➔ 更新勞健保與薪資所得扣繳稅額級距」，切到「薪資所得稅額級距」頁籤一鍵更新。'
-      },
-      { type: 'yingyu', text: '那如果沒在工具列看到這個功能怎麼辦？' },
-      { type: 'fangyu', text: '這表示版本還沒到 5.1.15284，請先到雲管家把「稅表更新」與「修改投保等級」兩個小工具都先下載到桌面，在第一階段先執行第一個稅表小工具！' },
-      { type: 'cue', text: '[P.__｜畫面：手動調整薪資類別設定_個稅參照表 ＆ 補充保費參數]' },
-      {
-        type: 'fangyu',
-        text: '2. 手動編輯參數：更新完稅表後，記得到「薪資類別設定」右鍵批量調整個稅參照表（選 2027 臺灣稅表）；再到「補充保費參數」把起始給付日期設為 2027-01-01、兼職所得保費起扣點改為 30,900 元。\n3. 發放 12 月薪資：確認前兩步都改好，就可以安心算薪、發放 12 月薪資了！'
-      },
-      { type: 'yingyu', text: '那 12 月薪資發完之後，第二階段要做什麼？' },
-      {
-        type: 'fangyu',
-        text: '進入 第二階段【12 月薪資發放後】\n4. 執行投保等級更新：5.1.15284（含）以上在同一個工具畫面的「勞健保級距」頁籤執行更新；以下的版本就打開桌面剛才下載好的第二個修改投保等級小工具執行。\n5. 手動調整職災費率：最後如果有收到公文來函調整公司的職災費率的，請務必以公司別為單位分別在「投保身份設定」修改2027年的職災費率喔。'
-      },
-      { type: 'cue', text: '[P.__｜畫面：當月發薪 SOP（12/31 發薪日）]' },
-      { type: 'yingyu', text: '那如果我們公司是【當月發薪】（例如 12/31 就要把 12 月薪資發掉）的呢？' },
-      {
-        type: 'fangyu',
-        text: '當月發薪因為給付日還在舊年度，所以我們可以：\n• 先發放 12 月薪資（沿用舊參數直接算完發掉）；\n• 執行稅表與投保等級更新（發完薪水後，兩個頁籤或兩個小工具一次更新完成）；\n• 手動編輯參數（一樣調整薪資類別稅表對應、補充保費參數起扣點 30,900 元，以及有收到公文才調的職災費率）！\n• 簡單吧！'
-      },
-
-      { type: 'section', text: '【第三段：年度雙申報重點複習】' },
-      { type: 'section', text: '（一）補充保費申報' },
-      { type: 'cue', text: '[P.__｜畫面：補充保費申報作業流程（Step 1~Step 3）]' },
-      { type: 'yingyu', text: '很清楚！那接著就是一月份的「年度雙申報」了～那換我來跟大家複習下「補充保費申報」吧！' },
-      { type: 'cue', text: '[P.__｜畫面：HR 報表_補充保費繳費清冊 vs 12 張繳款書]' },
-      { type: 'yingyu', text: '首先，我們要先知道補充保費的資料來源，主要就是在系統裡的兼職薪資或獎金，和其他一些不在系統計算的，比如執行業務所得、股利所得、利息、租金，我們只要每次付出去了就維護到系統裡，大家現在這時間點就可以 拿出每月已繳納的 11張「補充保費繳款書」，核對系統報表中心的【補充保費繳費清冊】。' },
-      { type: 'fangyu', text: '那如果對出來發現報表跟繳款書金額不一樣，該怎麼處理？' },
-      { type: 'cue', text: '[P.__｜畫面：補充保費查詢統計_其他新增 ＆ 補充保費追溯調整 ＆ 非員工維護]' },
-      {
-        type: 'yingyu',
-        text: '那就一定要把系統的金額調整的跟繳款書一樣！\n• 只要是員工，系統沒有的金額 ➔ 我們就在「補充保費查詢統計 ➔ 其他新增」\n• 那如果是之前系統算出來的補充保費扣錯了 ➔ 可以到「補充保費追溯調整」修正，要退還的話可以填負數喔；\n• 非員工的話就維護在「非員工補充保費維護」（筆數多還可以用 Excel 導入）。'
-      },
-      { type: 'cue', text: '[P.__｜畫面：扣繳補充保費申報 ＆ 健保署檢核／上傳]' },
-      {
-        type: 'yingyu',
-        text: '對完帳、金額一致後，就到「扣繳補充保費申報」產檔：\n• 今年首次申報選【新增】，產出格式請務必選 TXT File（所有所得類別會合併在同一檔）。\n• 產檔後先下載健保署官方的檢核程式檢查（只支援 TXT 格式），確認沒問題再進網站點選【各類所得扣繳補充保費明細申報作業】上傳！'
-      },
-      { type: 'cue', text: '[P.__｜畫面：補充保費扣費證明報表]' },
-      { type: 'yingyu', text: '申報完成後，若有同仁索取扣費證明，可以從系統印出【補充保費扣費證明】提供給員工，員工自己也能在健保 APP 查得到扣費紀錄' },
-
-      { type: 'section', text: '（二）各類所得扣繳申報' },
-      { type: 'cue', text: '[P.__｜畫面：各類所得申報流程（Step 1~Step 4）＆ 183 天事前掃雷]' },
-      { type: 'yingyu', text: '補充保費順利過關，接下來就是「各類所得扣繳申報」了！這一段我們就換芳瑜來跟大家說說吧' },
-      { type: 'fangyu', text: '沒問題！交給我～所得稅申報一樣分成四步驟：扣繳資料調整 ➔ 申報數據管理（匯總＋查帳） ➔ 所得稅申報（產媒體檔） ➔ 匯入關貿軟體網路申報。 不過在按下匯總之前，我們要先做一個事前掃雷：如果貴公司有未滿 183 天的外籍同仁，而且平時是手動報稅、不是用 HR 系統產生媒體檔申報的，年底匯總前一定要先把這批同仁挑出來，排除已申報過的紀錄，才不會造成重複申報或把人算成居住者喔！' },
-      { type: 'cue', text: '[P.__｜畫面：Step 1 扣繳資料調整 ＆ Excel 導入模板]' },
-      { type: 'fangyu', text: '掃雷完成，來到 Step 1【扣繳資料調整】：這支作業用來補入兩類不在系統計算的資料——「上線前沒算到的數據（例如 7 月上線、1~6 月的資料）」以及「非員工且要申報的數據（如會計師事務所、上線前離職人員）」。筆數多可以直接用 Excel 模板整批導入。（註：畫面展示的是 8.2 新版介面，作業位置與 5.1 完全相同。）' },
-      { type: 'cue', text: '[P.__｜畫面：Step 2 申報數據管理匯總條件（隔月／當月／12月提前發獎金）]' },
-      {
-        type: 'fangyu',
-        text: '資料補齊後進入 Step 2【申報數據管理】點選「匯總」。這三個條件大家一定要對號入座：\n• 隔月給付：起始與截止年月設「前一年 12 月至當年 11 月」。\n• 當月給付：起始與截止年月設「當年 1 月至當年 12 月」。\n• 隔月給付＋12 月有提前發放獎金：年月要設「前一年 12 月至當年 12 月」，並且務必在「給付日期」下「當年 1 月 1 日至 12 月 31 日」做精準過濾！'
-      },
-      { type: 'cue', text: '[P.__｜畫面：查帳小撇步（RTS033 ➔ RTS071 ➔ RTS029）]' },
-      { type: 'yingyu', text: '匯總出來之後，接下來最容易卡關的就是對帳了！芳瑜，如果總額跟繳款書對不起來，怎麼抓出是哪個月、哪個人錯？' },
-      {
-        type: 'fangyu',
-        text: '首先我們非常鼓勵大家，明年起平時每個月算完薪水，就用 RTS033 扣繳稅額統計表 去填繳給國稅局的 151 繳款書；只要日常用 RTS033 填 151，年底拿出 12 張報表核對 12 張繳款書，30 分鐘就能輕鬆收工！ 如果平時沒有用 RTS033 對帳的習慣，請出這兩張救星報表：\n• 先用 RTS071 薪資所得年度核對表（隔月填 1、當月填 2），一次拉出 12 個月總額跟 151 繳款書比對，馬上揪出是「哪一個月」有落差（新上線夥伴從發薪第一個月開始核對）；\n• 鎖定問題月份後，打開 RTS029 動態橫向薪資清冊 逐筆查明細，找出異常人員！'
-      },
-      { type: 'cue', text: '[P.__｜畫面：扣繳資料調整補差額 ＆ 申報數據管理右鍵小計]' },
-      { type: 'yingyu', text: '抓到差額後，可以回頭去改上個月的薪資重算嗎？' },
-      { type: 'fangyu', text: '千萬不要！ 151 繳款書是已經繳給國稅局的證據，現在以申報為主，絕對不能回頭改已結算的歷史薪資！請直接到「扣繳資料調整」補齊差額後重新匯總即可（若是扣繳資料調整無法輸入負數的極少數應免稅錯誤，才在申報數據管理或關貿軟體微調）。 最後回到「申報數據管理」下所得年度、勾選「不分頁查詢」，在下方灰色區塊按右鍵點「小計」，確認全年度總額跟 12 張繳款書完全吻合！' },
-      { type: 'cue', text: '[P.__｜畫面：Step 3 所得稅申報產檔 ＆ Step 4 關貿軟體流程]' },
-      { type: 'fangyu', text: '總額吻合就進入 Step 3【所得稅申報】：檔案類型選「本國人及居住者」（有檔案識別碼記得填），按下媒體產生，就會產出「統編.年度.U8」的媒體檔。' },
-      {
-        type: 'fangyu',
-        text: '講到 Step 4【匯入關貿軟體】——我們線上的夥伴還在嗎？有跟上進度的請在聊天室刷一波「456」！ （看聊天室）太棒了！大家的精神都還很好！我們一口氣把關貿四步走完：\n• 至財政部網站下載最新年度的關貿軟體；\n• 進【F. 系統管制】選擇最新年度的 U8 匯入，方式選「覆蓋檔案」；\n• 到【B. 資料建檔 ➔ B11. 申報資料產生處理】產生申報檔。如果跳出「勘誤表」，直接在關貿的 B 類資料建檔修正就好；不確定怎麼改，請直接撥打關貿免付費客服專線（0809-085-188）詢問！修正後記得將製單流水號重編、重新執行 B11 建立成功；\n• 最後到【D. 傳輸 ➔ D1. 網路申報資料傳送】，審核上傳，就完成申報了！'
-      },
-      { type: 'cue', text: '[P.__｜畫面：今年度國稅局申報媒體格式調整（索馬利蘭／中吐協定／9AI 網紅格式）]' },
-      { type: 'yingyu', text: '芳瑜，今年國稅局不是還有微調媒體格式嗎？系統有跟著改嗎？' },
-      { type: 'fangyu', text: '有！今年國稅局新增了國家地區 SP SOMALILAND 索馬利蘭、租稅協定 TV 中吐協定，以及 9AI 憑單格式（網紅自平臺取得執行業務收入電子申報專用）。 不過因為這三項的使用客群極少，我們系統不會為此做版更（把開發力氣留給明年 2027 年的大改動）。如果貴公司剛好有用到這三項，系統一樣可以照常產出媒體檔，直接到關貿軟體裡面手動新增或調整就可以了！' },
-      { type: 'yingyu', text: '太好了～～搞定補充保費和所得稅申報，我可以下班了吧！' },
-
-      { type: 'section', text: '【第四段：介面彩蛋 ＆ 8.2 新版本亮點 ＆ 結尾】' },
-      { type: 'cue', text: '[P.__｜畫面：8.2 新版本彩蛋破題 ＆ 選舉天災假加班]' },
-      { type: 'fangyu', text: '等等等等，瑛瑜，從剛才展示的系統畫面就一直很想問……妳這個介面怎麼長得不太一樣？整個排版跟按鈕好像都變漂亮了欸！' },
-      { type: 'yingyu', text: '我只能說還好芳瑜妳眼睛夠利！差點就忘了我今天還要跟大家說的一個壓軸彩蛋——大家剛才看到的，其實就是我們 HRM 8.2 新版！' },
-      { type: 'fangyu', text: '原來是 8.2 新版！你說彩蛋？該不會就只有畫面變漂亮吧？不是我要說，像上個月光處理選舉日來出勤的員工薪資加倍，就又是改班別還調參數的…加班加點才算完薪水，8.2能幫忙嗎？' },
-      { type: 'yingyu', text: '沒問題～確實以前遇到颱風停班或選舉日出勤，各種做法五花八門，就是為了要算出加給的費用。為了讓HR別再改班表又調參數的，我們做了一些調整。' },
-      { type: 'fangyu', text: '真的嗎！那你快說說看改了什麼？' },
-      { type: 'yingyu', text: '我們先來看你說的選舉日吧！之前遇到選舉日是工作天的出勤，是不是不能在上班時間送加班單，8.2只要設定選舉日停班，我們不用再改班別也能讓員工自己去送加班（舉例還沒想好）' },
-      { type: 'cue', text: '[P.__｜畫面：特休假遞延申請表單（ESS ＆ Line 行動端）]' },
-      { type: 'fangyu', text: '這太省事了！那接下來每年年底讓 HR 催單催到心累的「特休假遞延」，8.2 有解了嗎？' },
-      { type: 'yingyu', text: '有的！我們增加了【特休假遞延申請】！以前沒有專屬表單，HR 只能拿著 Excel 一個個追問同仁「你要遞延還是換錢」。現在 8.2 讓員工直接在電腦 ESS 或手機 Line 行動表單自選「遞延下年度」或「結算工資」，主管線上簽核通過後，系統年度結轉時就會自動依核准結果處理，HR 再也不用人工逐一造冊了！手動遞延囉！' },
-      { type: 'cue', text: '[P.__｜畫面：特殊假制度設定（以婚假為例）]' },
-      { type: 'fangyu', text: '對了，今年10月婚假變成14天。每次有人要請婚假，就要在系統先開好員工特殊假，還得自己數要截止到哪一天。' },
-      { type: 'yingyu', text: '你看，像婚假從原本8天變成了14天！ 8.2 版直接內建法規天數與效期參數，只要勾選「允許提前申請」，員工在請假申請填好發生日期（例如結婚日）就能直接送單，系統自動生成「待生效特殊假」！主管第一時間看得到假單能先安排職代，HR也不用自己記天數和算區間人工開假了，就等著看到證明文件後審核放行～在這期間我們還可以搭配提醒機制，由系統去跟催員工繳回證明文件' },
-      { type: 'cue', text: '[P.__｜畫面：ESSQ03 員工在職歷程 ＆ ESSQ94 日曆版出勤明細]' },
-      { type: 'fangyu', text: '哇～這大大優化了員工請假的程序，也降低了時間成本。還有沒有其他是員工也可以感受到的升級便利呢？' },
-      { type: 'yingyu', text: '有的，除了這些，我們這次還優化了兩張前台的查詢表單，第一張是【ESSQ03 員工資料】：從原本單一基本資料，擴充成 7 大在職歷程頁籤（包含人事異動、考勤、薪資、請假出差、培訓、考核），主管不用再一直跟 HR 調資料；而且系統依主管權限動態顯示或隱藏頁籤' },
-      { type: 'fangyu', text: '可是員工資料上面，有個資喔！主管也不能隨便查詢！' },
-      { type: 'yingyu', text: '放心這張表單，本來就有個資欄位遮蔽的功能喔！' },
-      { type: 'fangyu', text: '那還有第二張是？' },
-      { type: 'yingyu', text: '【ESSQ94 出勤明細表】我們增加了「月曆版視覺化檢視」，列表一鍵切換！哪天有請假出差、加班，還是漏打卡出現異常紅字，全部用不同顏色直接標在月曆格子上。點一下那一天，右邊就會立刻跳出當天的詳細刷卡和出勤紀錄。員工看月曆一秒就懂，就不用再一直追著 HR 查紀錄了。' },
-      { type: 'yingyu', text: '主管要看整個部門的時候就更方便了！月曆會直接幫你把每天的狀況統計成數量——像是今天有幾個人有考勤紀錄、幾個人出勤異常、幾個人請假或加班，一格就看得出全貌。主管點一下日期，右邊就能一次展開當天每位同仁的明細，是不是很實用啊！' },
-      { type: 'cue', text: '[P.__｜畫面：5.1 升級呼籲 ＆ 8.2 公告看板手冊指引 ＆ 1/12 複習班預告]' },
-      { type: 'fangyu', text: '真的太實用了！我現在就可以用了嗎！？' },
-      { type: 'yingyu', text: '如果你們家目前還停留在 5.1 版本，非常建議趁新年度快聯繫規劃師，把預算投資在升級 8.2 版本，換取整年高效率的作業體驗！ 那已經是 8.2 版本的夥伴呢？先把一月份的雙申報搞定，等排隊完成例行版更後，就能直接到系統【公告看板】下載這 5 項新功能的完整操作手冊來啟用囉！' },
-      { type: 'fangyu', text: '這樣大家都知道了齁～預祝大家今年年底都能從容結薪、優雅申報、準時下班！' },
-      { type: 'yingyu', text: '我現在真的可以下班了齁？' },
-      { type: 'fangyu', text: '可以～' },
-      { type: 'yingyu', text: '那我們就換閔謙回來上班吧！' }
-    ];
-
-    var STORAGE_KEY = 'teleprompter_2026_solid_v4';
     var items = [];
     var currentIndex = 0;
     var isPlaying = false;
     var isEditing = false;
     var speed = 1.0;
-    var fontSizes = [
-      { cls: 'font-sm', label: '字級：小' },
-      { cls: 'font-md', label: '字級：中' },
-      { cls: 'font-lg', label: '字級：大' },
-      { cls: 'font-xl', label: '字級：特大' }
-    ];
-    var fontIndex = 2;
+    var currentFontSize = 30;
 
     var autoScrollTimer = null;
     var jumpTimer = null;
@@ -846,15 +1031,26 @@
     var statusLabel = document.getElementById('statusLabel');
     var percentLabel = document.getElementById('percentLabel');
     var chapterSubtitle = document.getElementById('chapterSubtitle');
+
     var playPauseBtn = document.getElementById('playPauseBtn');
+    var playIconSvg = document.getElementById('playIconSvg');
+    var pauseIconSvg = document.getElementById('pauseIconSvg');
     var prevBtn = document.getElementById('prevBtn');
     var nextBtn = document.getElementById('nextBtn');
-    var fontBtn = document.getElementById('fontBtn');
+
+    var fontDecBtn = document.getElementById('fontDecBtn');
+    var fontIncBtn = document.getElementById('fontIncBtn');
+    var fontSizeReadout = document.getElementById('fontSizeReadout');
+    var fontPresetBtns = document.querySelectorAll('.font-preset-btn');
+
     var editBtn = document.getElementById('editBtn');
+    var editBtnText = document.getElementById('editBtnText');
     var editBar = document.getElementById('editBar');
     var addItemBtn = document.getElementById('addItemBtn');
+    var exportHtmlBtn = document.getElementById('exportHtmlBtn');
     var resetBtn = document.getElementById('resetBtn');
     var saveEditBtn = document.getElementById('saveEditBtn');
+
     var speedRange = document.getElementById('speedRange');
     var speedVal = document.getElementById('speedVal');
     var speedPills = document.querySelectorAll('.speed-pill');
@@ -898,6 +1094,39 @@
       } catch (e) {}
     }
 
+    function applyFontSize(size, savePref) {
+      var clamped = Math.max(20, Math.min(52, Number(size) || 30));
+      currentFontSize = clamped;
+      document.documentElement.style.setProperty('--script-font-size', clamped + 'px');
+      fontSizeReadout.textContent = clamped + 'px';
+
+      for (var i = 0; i < fontPresetBtns.length; i++) {
+        var presetSize = Number(fontPresetBtns[i].getAttribute('data-size'));
+        if (presetSize === clamped) {
+          fontPresetBtns[i].classList.add('active');
+        } else {
+          fontPresetBtns[i].classList.remove('active');
+        }
+      }
+
+      if (savePref) {
+        try {
+          localStorage.setItem(FONT_STORAGE_KEY, String(clamped));
+        } catch (e) {}
+      }
+    }
+
+    function loadFontSize() {
+      try {
+        var saved = localStorage.getItem(FONT_STORAGE_KEY);
+        if (saved) {
+          applyFontSize(Number(saved), false);
+          return;
+        }
+      } catch (e) {}
+      applyFontSize(30, false);
+    }
+
     function getRoleDisplay(type) {
       if (type === 'fangyu') return '芳瑜';
       if (type === 'yingyu') return '瑛瑜';
@@ -919,7 +1148,6 @@
       var pct = total > 1 ? Math.round((currentIndex / (total - 1)) * 100) : 100;
       percentLabel.textContent = pct + '%';
 
-      // 更新頂部所屬章節名稱
       for (var i = currentIndex; i >= 0; i--) {
         if (items[i].type === 'section') {
           chapterSubtitle.textContent = items[i].text;
@@ -927,7 +1155,6 @@
         }
       }
 
-      // 更新焦點外框（不影響任何卡片的透明度）
       var cards = scriptList.children;
       for (var j = 0; j < cards.length; j++) {
         if (!isEditing && j === currentIndex) {
@@ -958,11 +1185,11 @@
           html += '      </select>';
           html += '    </div>';
           html += '    <div style="display:flex;align-items:center;gap:6px;">';
-          html += '      <button type="button" class="btn-small" data-add-after="' + i + '">＋下方插入</button>';
+          html += '      <button type="button" class="btn-small" data-add-after="' + i + '">下方插入</button>';
           html += '      <button type="button" class="btn-small btn-small-danger" data-del-idx="' + i + '">刪除</button>';
           html += '    </div>';
           html += '  </div>';
-          html += '  <textarea class="edit-textarea" data-text-idx="' + i + '">' + escapeHtml(item.text) + '</textarea>';
+          html += '  <div class="editable-body" contenteditable="true" data-edit-idx="' + i + '">' + escapeHtml(item.text) + '</div>';
           html += '</div>';
         } else {
           html += '<div class="script-card ' + cardTypeClass + activeClass + '" data-idx="' + i + '">';
@@ -998,7 +1225,7 @@
       }
       scrollFrac = 0;
 
-      var targetTop = Math.max(0, targetCard.offsetTop - scrollContainer.offsetTop - 16);
+      var targetTop = Math.max(0, targetCard.offsetTop - scrollContainer.offsetTop - 18);
       var maxScroll = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight);
       if (targetTop > maxScroll) targetTop = maxScroll;
 
@@ -1038,7 +1265,7 @@
       var cards = scriptList.children;
       if (!cards || cards.length === 0) return;
 
-      var readingLine = scrollContainer.scrollTop + scrollContainer.offsetTop + 60;
+      var readingLine = scrollContainer.scrollTop + scrollContainer.offsetTop + 65;
       var bestIdx = currentIndex;
 
       for (var i = 0; i < cards.length; i++) {
@@ -1059,6 +1286,16 @@
       }
     }
 
+    function syncPlayIcon() {
+      if (isPlaying) {
+        playIconSvg.style.display = 'none';
+        pauseIconSvg.style.display = 'block';
+      } else {
+        playIconSvg.style.display = 'block';
+        pauseIconSvg.style.display = 'none';
+      }
+    }
+
     function startPlay() {
       if (isEditing) {
         showToast('請先點「完成並儲存」再播放');
@@ -1070,15 +1307,14 @@
       }
 
       isPlaying = true;
-      playPauseBtn.textContent = '⏸';
+      syncPlayIcon();
       scrollFrac = 0;
 
       if (autoScrollTimer) clearInterval(autoScrollTimer);
       autoScrollTimer = setInterval(function () {
         if (!isPlaying || isEditing || isJumping) return;
 
-        // 每 25ms 依速度累加平滑向上捲動
-        var pxPerTick = 1.25 * speed;
+        var pxPerTick = 1.35 * speed;
         scrollFrac += pxPerTick;
         if (scrollFrac >= 1) {
           var movePx = Math.floor(scrollFrac);
@@ -1097,7 +1333,7 @@
 
     function pausePlay() {
       isPlaying = false;
-      playPauseBtn.textContent = '▶';
+      syncPlayIcon();
       if (autoScrollTimer) {
         clearInterval(autoScrollTimer);
         autoScrollTimer = null;
@@ -1105,7 +1341,7 @@
     }
 
     function setSpeed(newSpeed) {
-      speed = Math.max(0.5, Math.min(2.5, Number(newSpeed)));
+      speed = Math.max(0.5, Math.min(10, Number(newSpeed)));
       speedRange.value = speed.toFixed(1);
       speedVal.textContent = speed.toFixed(1) + 'x';
       for (var i = 0; i < speedPills.length; i++) {
@@ -1144,7 +1380,7 @@
         e.stopPropagation();
         var s = Number(this.getAttribute('data-speed'));
         setSpeed(s);
-        showToast('速度：' + s.toFixed(1) + 'x');
+        showToast('播放速度：' + s.toFixed(1) + 'x');
       });
     }
 
@@ -1152,30 +1388,38 @@
       setSpeed(e.target.value);
     });
 
-    // 字級切換
-    fontBtn.addEventListener('click', function () {
-      document.body.classList.remove(fontSizes[fontIndex].cls);
-      fontIndex = (fontIndex + 1) % fontSizes.length;
-      document.body.classList.add(fontSizes[fontIndex].cls);
-      fontBtn.textContent = fontSizes[fontIndex].label;
+    // 字體大小微調與預設切換
+    fontDecBtn.addEventListener('click', function () {
+      applyFontSize(currentFontSize - 2, true);
     });
+
+    fontIncBtn.addEventListener('click', function () {
+      applyFontSize(currentFontSize + 2, true);
+    });
+
+    for (var f = 0; f < fontPresetBtns.length; f++) {
+      fontPresetBtns[f].addEventListener('click', function () {
+        var targetSize = Number(this.getAttribute('data-size'));
+        applyFontSize(targetSize, true);
+      });
+    }
 
     // 編輯模式切換
     function setEditMode(enable) {
       isEditing = enable;
       if (isEditing) {
         pausePlay();
-        editBtn.textContent = '✓ 完成並儲存';
+        editBtnText.textContent = '完成並儲存';
         editBtn.classList.add('is-editing');
         editBar.classList.add('visible');
         renderList();
         var card = scriptList.children[currentIndex];
         if (card) {
-          scrollContainer.scrollTop = Math.max(0, card.offsetTop - scrollContainer.offsetTop - 16);
+          scrollContainer.scrollTop = Math.max(0, card.offsetTop - scrollContainer.offsetTop - 18);
         }
       } else {
         saveData();
-        editBtn.textContent = '✏️ 編輯講稿';
+        editBtnText.textContent = '編輯講稿';
         editBtn.classList.remove('is-editing');
         editBar.classList.remove('visible');
         renderList();
@@ -1220,12 +1464,36 @@
       showToast('已還原為預設講稿');
     });
 
-    // 講稿區點擊、編輯輸入與觸控滑動事件委派
+    // 匯出包含最新修改的單一 HTML 檔案
+    exportHtmlBtn.addEventListener('click', function () {
+      saveData();
+      var rawHtml = document.documentElement.outerHTML;
+      var updatedJson = JSON.stringify(items, null, 2);
+      var replacedHtml = rawHtml.replace(
+        /(<script id="script-data-source" type="application\/json">)[\s\S]*?(<\/script>)/,
+        '$1\n' + updatedJson + '\n  $2'
+      );
+      var finalDoc = '<!DOCTYPE html>\n' + replacedHtml;
+      var blob = new Blob([finalDoc], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = '2026年度活動講稿_播稿機_已修改.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+      showToast('已匯出最新 HTML 檔案');
+    });
+
+    // 講稿區點擊、contenteditable 輸入與觸控滑動事件委派
     scriptList.addEventListener('input', function (e) {
       if (!isEditing) return;
-      var textIdx = e.target.getAttribute('data-text-idx');
-      if (textIdx !== null) {
-        items[Number(textIdx)].text = e.target.value;
+      var editIdx = e.target.getAttribute('data-edit-idx');
+      if (editIdx !== null) {
+        items[Number(editIdx)].text = e.target.innerText;
         saveData();
       }
     });
@@ -1275,7 +1543,6 @@
         if (isPlaying) pausePlay();
         jumpToIndex(clickedIdx, true);
       } else {
-        // 點擊空白處切換播放/暫停
         if (isPlaying) pausePlay();
         else startPlay();
       }
@@ -1309,7 +1576,8 @@
       syncIndexFromScroll();
     }, { passive: true });
 
-    // 初始化渲染
+    // 初始化
+    loadFontSize();
     items = loadData();
     renderList();
   </script>
