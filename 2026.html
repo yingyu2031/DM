@@ -27,6 +27,30 @@
     display: flex; align-items: center; justify-content: center;
   }
   .controls-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* 演講計時器膠囊 */
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #FEF2F2; border: 1.5px solid #FCA5A5; color: #991B1B;
+    border-radius: 10px; padding: 4px 8px; font-weight: 800;
+  }
+  .timer-box.running {
+    background: #ECFDF5; border-color: #34D399; color: #065F46;
+  }
+  .timer-toggle {
+    background: none; border: none; color: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px; font-weight: 900; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 4px; cursor: pointer; touch-action: manipulation;
+  }
+  .timer-reset {
+    background: rgba(0,0,0,0.06); border: none; color: inherit;
+    border-radius: 6px; width: 24px; height: 24px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .timer-reset:active { background: rgba(0,0,0,0.14); }
+
   .pill {
     padding: 5px 10px; border-radius: 99px; font-size: 13px; font-weight: 700;
     display: inline-flex; align-items: center; gap: 5px;
@@ -130,6 +154,17 @@
       </div>
     </div>
     <div class="controls-top">
+      <!-- 演講計時器 -->
+      <div class="timer-box" id="timerBox" title="點擊時間可暫停/繼續計時">
+        <button type="button" class="timer-toggle" onclick="toggleTimerOnly()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+          <span id="timerDisplay">00:00</span>
+        </button>
+        <button type="button" class="timer-reset" onclick="resetTimer()" title="計時歸零">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+
       <span class="pill pill-fy">● 芳瑜</span>
       <span class="pill pill-yy">● 瑛瑜</span>
       <button type="button" class="btn-top" onclick="changeFont(-2)">A-</button>
@@ -198,9 +233,61 @@
   let touchMoved = false;
   let startY = 0;
 
+  // 計時器變數
+  let elapsedSeconds = 0;
+  let clockInterval = null;
+  let isClockRunning = false;
+
   const viewport = document.getElementById('viewport');
   const container = document.getElementById('scriptContainer');
   const progressSlider = document.getElementById('progressSlider');
+
+  function formatTime(sec) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const mm = String(m).padStart(2, '0');
+    const ss = String(s).padStart(2, '0');
+    return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+  }
+
+  function updateClockUI() {
+    document.getElementById('timerDisplay').textContent = formatTime(elapsedSeconds);
+    document.getElementById('timerBox').classList.toggle('running', isClockRunning);
+  }
+
+  function startClock() {
+    if (isClockRunning) return;
+    isClockRunning = true;
+    updateClockUI();
+    clockInterval = setInterval(() => {
+      elapsedSeconds++;
+      updateClockUI();
+    }, 1000);
+  }
+
+  function pauseClock() {
+    isClockRunning = false;
+    if (clockInterval) {
+      clearInterval(clockInterval);
+      clockInterval = null;
+    }
+    updateClockUI();
+  }
+
+  function toggleTimerOnly() {
+    if (isClockRunning) {
+      pauseClock();
+    } else {
+      startClock();
+    }
+  }
+
+  function resetTimer() {
+    pauseClock();
+    elapsedSeconds = 0;
+    updateClockUI();
+  }
 
   function applyFont() {
     document.getElementById('fontLabel').textContent = fontSize + 'px';
@@ -366,6 +453,7 @@
     if (timer) { clearInterval(timer); timer = null; }
     const icon = document.getElementById('playIcon');
     if (isPlaying) {
+      startClock(); // 開始播放時自動啟動計時器
       icon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
       timer = setInterval(() => {
         if (!isPlaying) return;
@@ -380,6 +468,7 @@
         }
       }, 30);
     } else {
+      pauseClock(); // 暫停播放時自動暫停計時器
       icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
     }
   }
