@@ -63,9 +63,17 @@
   .card-sec { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; font-weight: 800; font-size: 0.8em; margin-top: 12px; }
   .card-plain { background: #FFFFFF; border-color: #E5E7EB; }
 
+  /* 放大後的講師膠囊標記 */
   .speaker-tag {
-    display: inline-block; padding: 3px 12px; border-radius: 99px;
-    font-size: 0.65em; font-weight: 800; color: #fff; margin-bottom: 8px;
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 99px;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin-bottom: 12px;
   }
   .tag-fy { background: #D97706; }
   .tag-yy { background: #0284C7; }
@@ -206,10 +214,38 @@
     applyFont();
   }
 
-  // 移除 HTML 開頭的「芳瑜：」或「瑛瑜：」標籤文字（保留原本重點顏色與粗體）
+  // 不論「芳瑜：」或「瑛瑜：」是否有粗體、顏色標籤，皆完整移除開頭講師名字與冒號
   function stripSpeakerPrefix(htmlStr, name) {
-    const regex = new RegExp('^(?:<span[^>]*>)?' + name + '[：:]\\s*(?:<\\/span>)?\\s*', 'i');
-    return htmlStr.replace(regex, '');
+    const temp = document.createElement('div');
+    temp.innerHTML = htmlStr;
+    const prefixRegex = new RegExp('^\\s*\\**' + name + '\\**[：:]\\s*');
+    let remainingToStrip = (temp.textContent.match(prefixRegex) || [''])[0].length;
+
+    if (remainingToStrip === 0) return htmlStr;
+
+    const walker = document.createTreeWalker(temp, NodeFilter.SHOW_TEXT, null);
+    const nodesToRemove = [];
+    let node;
+
+    while ((node = walker.nextNode()) && remainingToStrip > 0) {
+      if (node.nodeValue.length <= remainingToStrip) {
+        remainingToStrip -= node.nodeValue.length;
+        nodesToRemove.push(node);
+      } else {
+        node.nodeValue = node.nodeValue.slice(remainingToStrip);
+        remainingToStrip = 0;
+      }
+    }
+
+    nodesToRemove.forEach(n => {
+      const parent = n.parentNode;
+      parent.removeChild(n);
+      if (parent !== temp && parent.textContent === '') {
+        parent.remove();
+      }
+    });
+
+    return temp.innerHTML.trim();
   }
 
   function parseRichLinesToBlocks(richLines) {
