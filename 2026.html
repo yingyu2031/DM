@@ -28,7 +28,7 @@
   }
   .controls-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-  /* 演講計時器膠囊 */
+  /* 獨立演講計時器 */
   .timer-box {
     display: inline-flex; align-items: center; gap: 4px;
     background: #FEF2F2; border: 1.5px solid #FCA5A5; color: #991B1B;
@@ -38,14 +38,15 @@
     background: #ECFDF5; border-color: #34D399; color: #065F46;
   }
   .timer-toggle {
-    background: none; border: none; color: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: none; border: none; color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 16px; font-weight: 900; letter-spacing: 0.04em;
     display: inline-flex; align-items: center; gap: 5px;
     padding: 2px 4px; cursor: pointer; touch-action: manipulation;
   }
   .timer-reset {
     background: rgba(0,0,0,0.06); border: none; color: inherit;
-    border-radius: 6px; width: 24px; height: 24px;
+    border-radius: 6px; width: 26px; height: 26px;
     display: inline-flex; align-items: center; justify-content: center;
     cursor: pointer; touch-action: manipulation;
   }
@@ -68,8 +69,9 @@
 
   /* 中央講稿滾動區 */
   .viewport {
+    position: relative;
     flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    padding: 20px 18px 55vh 18px;
+    padding: 20px 18px 60vh 18px;
   }
   .container { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
@@ -110,8 +112,9 @@
 
   /* 底部播放器 */
   .footer {
+    position: relative;
     background: rgba(255,255,255,0.98); border-top: 1px solid #E5E7EB;
-    padding: 12px 18px 18px 18px; z-index: 30;
+    padding: 12px 18px 18px 18px; z-index: 40;
   }
   .footer-inner { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
   .progress-row { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #4B5563; }
@@ -120,12 +123,14 @@
   .transport-row { display: flex; align-items: center; justify-content: center; gap: 20px; }
   .btn-step {
     background: #FFFFFF; border: 1.5px solid #D1D5DB; color: #111827;
-    border-radius: 99px; padding: 10px 18px; font-size: 15px; font-weight: 700;
-    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; touch-action: manipulation;
+    border-radius: 99px; padding: 11px 20px; font-size: 16px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
   }
-  .btn-step:active { background: #F3F4F6; transform: scale(0.97); }
+  .btn-step svg, .btn-play svg { pointer-events: none; }
+  .btn-step:active { background: #E5E7EB; transform: scale(0.97); }
   .btn-play {
-    width: 62px; height: 62px; border-radius: 99px; border: none;
+    width: 64px; height: 64px; border-radius: 99px; border: none;
     background: #111827; color: #FFFFFF;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 16px rgba(17,24,39,0.22);
@@ -154,13 +159,13 @@
       </div>
     </div>
     <div class="controls-top">
-      <!-- 演講計時器 -->
-      <div class="timer-box" id="timerBox" title="點擊時間可暫停/繼續計時">
-        <button type="button" class="timer-toggle" onclick="toggleTimerOnly()">
+      <!-- 獨立計時器：不隨播稿暫停而停止 -->
+      <div class="timer-box" id="timerBox" title="點擊時間開始／暫停計時">
+        <button type="button" class="timer-toggle" id="timerToggleBtn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
           <span id="timerDisplay">00:00</span>
         </button>
-        <button type="button" class="timer-reset" onclick="resetTimer()" title="計時歸零">
+        <button type="button" class="timer-reset" id="timerResetBtn" title="計時歸零">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
@@ -192,16 +197,16 @@
       </div>
 
       <div class="transport-row">
-        <button type="button" class="btn-step" onclick="jumpRelative(-1)">
+        <button type="button" class="btn-step" id="prevBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
           上一則
         </button>
 
-        <button type="button" class="btn-play" id="playBtn" onclick="togglePlay()">
+        <button type="button" class="btn-play" id="playBtn">
           <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         </button>
 
-        <button type="button" class="btn-step" onclick="jumpRelative(1)">
+        <button type="button" class="btn-step" id="nextBtn">
           下一則
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
         </button>
@@ -229,11 +234,11 @@
   let timer = null;
   let acc = 0;
   let currentIndex = 0;
-  let isProgrammatic = false;
+  let jumpAnimId = null;
   let touchMoved = false;
   let startY = 0;
 
-  // 計時器變數
+  // 完全獨立的演講計時器
   let elapsedSeconds = 0;
   let clockInterval = null;
   let isClockRunning = false;
@@ -256,38 +261,33 @@
     document.getElementById('timerBox').classList.toggle('running', isClockRunning);
   }
 
-  function startClock() {
-    if (isClockRunning) return;
-    isClockRunning = true;
+  function toggleTimerOnly() {
+    if (isClockRunning) {
+      isClockRunning = false;
+      clearInterval(clockInterval);
+      clockInterval = null;
+    } else {
+      isClockRunning = true;
+      clockInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateClockUI();
+      }, 1000);
+    }
     updateClockUI();
-    clockInterval = setInterval(() => {
-      elapsedSeconds++;
-      updateClockUI();
-    }, 1000);
   }
 
-  function pauseClock() {
+  function resetTimer() {
     isClockRunning = false;
     if (clockInterval) {
       clearInterval(clockInterval);
       clockInterval = null;
     }
-    updateClockUI();
-  }
-
-  function toggleTimerOnly() {
-    if (isClockRunning) {
-      pauseClock();
-    } else {
-      startClock();
-    }
-  }
-
-  function resetTimer() {
-    pauseClock();
     elapsedSeconds = 0;
     updateClockUI();
   }
+
+  document.getElementById('timerToggleBtn').addEventListener('click', toggleTimerOnly);
+  document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
 
   function applyFont() {
     document.getElementById('fontLabel').textContent = fontSize + 'px';
@@ -300,7 +300,6 @@
     applyFont();
   }
 
-  // 不論「芳瑜：」或「瑛瑜：」是否有粗體、顏色標籤，皆完整移除開頭講師名字與冒號
   function stripSpeakerPrefix(htmlStr, name) {
     const temp = document.createElement('div');
     temp.innerHTML = htmlStr;
@@ -410,7 +409,7 @@
       card.innerHTML = html;
       card.addEventListener('click', (e) => {
         e.stopPropagation();
-        jumpToIndex(idx);
+        if (!touchMoved) jumpToIndex(idx);
       });
       container.appendChild(card);
     });
@@ -430,30 +429,66 @@
     document.getElementById('pctInfo').textContent = pct + '%';
   }
 
+  // 可隨時中斷、精準對齊卡片頂部的平滑捲動
+  function smoothScrollViewport(targetTop) {
+    if (jumpAnimId) {
+      cancelAnimationFrame(jumpAnimId);
+      jumpAnimId = null;
+    }
+    const startTop = viewport.scrollTop;
+    const distance = targetTop - startTop;
+    const duration = 260;
+    let startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      viewport.scrollTop = startTop + distance * ease;
+      if (progress < 1) {
+        jumpAnimId = requestAnimationFrame(step);
+      } else {
+        jumpAnimId = null;
+      }
+    }
+    jumpAnimId = requestAnimationFrame(step);
+  }
+
   function jumpToIndex(idx) {
     const cards = document.querySelectorAll('.card');
     if (!cards.length) return;
     const targetIdx = Math.max(0, Math.min(cards.length - 1, idx));
     updateIndicator(targetIdx);
-    const targetTop = Math.max(0, cards[targetIdx].offsetTop - 16);
-    isProgrammatic = true;
-    viewport.scrollTo({ top: targetTop, behavior: 'smooth' });
-    setTimeout(() => { isProgrammatic = false; }, 450);
+
+    // 精準計算目標卡片相對於捲動視窗頂部的距離
+    const viewportRect = viewport.getBoundingClientRect();
+    const cardRect = cards[targetIdx].getBoundingClientRect();
+    const targetTop = Math.max(0, viewport.scrollTop + (cardRect.top - viewportRect.top) - 16);
+    smoothScrollViewport(targetTop);
   }
 
-  function jumpRelative(step) { jumpToIndex(currentIndex + step); }
+  document.getElementById('prevBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    jumpToIndex(currentIndex - 1);
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    jumpToIndex(currentIndex + 1);
+  });
 
   progressSlider.addEventListener('input', (e) => {
     setPlay(false);
     jumpToIndex(parseInt(e.target.value, 10));
   });
 
+  // 播稿機播放／暫停（完全不影響獨立計時器）
   function setPlay(play) {
     isPlaying = play;
     if (timer) { clearInterval(timer); timer = null; }
     const icon = document.getElementById('playIcon');
     if (isPlaying) {
-      startClock(); // 開始播放時自動啟動計時器
       icon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
       timer = setInterval(() => {
         if (!isPlaying) return;
@@ -468,12 +503,14 @@
         }
       }, 30);
     } else {
-      pauseClock(); // 暫停播放時自動暫停計時器
       icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
     }
   }
 
-  function togglePlay() { setPlay(!isPlaying); }
+  document.getElementById('playBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    setPlay(!isPlaying);
+  });
 
   function setSpeed(val) {
     speed = parseFloat(val);
@@ -485,11 +522,11 @@
   }
 
   viewport.addEventListener('scroll', () => {
-    if (isProgrammatic) return;
+    if (jumpAnimId) return;
     const cards = document.querySelectorAll('.card');
-    const refY = viewport.scrollTop + 80;
+    const viewportTop = viewport.getBoundingClientRect().top;
     for (let i = cards.length - 1; i >= 0; i--) {
-      if (cards[i].offsetTop <= refY) {
+      if (cards[i].getBoundingClientRect().top - viewportTop <= 90) {
         if (i !== currentIndex) updateIndicator(i);
         break;
       }
@@ -509,7 +546,7 @@
   }, { passive: true });
 
   viewport.addEventListener('click', () => {
-    if (!touchMoved) togglePlay();
+    if (!touchMoved) setPlay(!isPlaying);
   });
 
   async function loadFromGoogleDoc() {
